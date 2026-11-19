@@ -20,6 +20,13 @@ class Sam3:
         self.model.eval();self.processor=Sam3Processor.from_pretrained(cfg.model,local_files_only=True)
         self.metadata={'device':torch.cuda.get_device_name(0),'torch':torch.__version__,'hip':torch.version.hip,'dtype':cfg.dtype,'autocast_dtype':cfg.autocast_dtype,'cudnn_miopen_enabled':torch.backends.cudnn.enabled}
     def infer(self,rgb,entries,deadline):
+        yield from self._infer(rgb,entries,deadline,semantic=False)
+
+    def infer_semantic(self,rgb,entries,deadline):
+        """Unthresholded sigmoid probabilities from SAM3's semantic head, per prompt."""
+        yield from self._infer(rgb,entries,deadline,semantic=True)
+
+    def _infer(self,rgb,entries,deadline,semantic):
         if time.monotonic()>=deadline:raise TimeoutError('Inference budget exhausted')
         precision = torch.autocast('cuda',dtype=getattr(torch,self.cfg.autocast_dtype)) if self.cfg.autocast_dtype else nullcontext()
         with torch.inference_mode(), precision:
@@ -34,8 +41,14 @@ class Sam3:
                 text=self.processor(text=[r['prompt'] for r in selected],return_tensors='pt').to('cuda')
                 try:
                     output=self.model(vision_embeds=expanded,input_ids=text['input_ids'],attention_mask=text['attention_mask'])
-                    results=self.processor.post_process_instance_segmentation(output,threshold=self.cfg.threshold,mask_threshold=self.cfg.mask_threshold,target_sizes=[(self.cfg.tile,self.cfg.tile)]*n)
-                    packed=[(r['masks'].cpu().numpy(),r['scores'].float().cpu().numpy()) for r in results]
+                    if semantic:
+                        results=self.processor.image_processor.post_process_semantic_segmentation(
+                            output,target_sizes=[(self.cfg.tile,self.cfg.tile)]*n,
+                            threshold=0.0,return_segmentation_scores=True)
+                        packed=[r.segmentation_scores[0].float().cpu().numpy() for r in results]
+                    else:
+                        results=self.processor.post_process_instance_segmentation(output,threshold=self.cfg.threshold,mask_threshold=self.cfg.mask_threshold,target_sizes=[(self.cfg.tile,self.cfg.tile)]*n)
+                        packed=[(r['masks'].cpu().numpy(),r['scores'].float().cpu().numpy()) for r in results]
                     del output,results,expanded,text
                 except (torch.cuda.OutOfMemoryError,RuntimeError) as exc:
                     msg=str(exc)
@@ -44,7 +57,9 @@ class Sam3:
                     if not known or self.batch==1:raise
                     new=max(1,self.batch//2);self.repairs.append({'from':self.batch,'to':new,'reason':msg[:200]});self.batch=new
                     continue
-                for entry,(masks,scores) in zip(selected,packed):yield entry,masks,scores
+                for entry,result in zip(selected,packed):
+                    if semantic:yield entry,result
+                    else:yield entry,*result
                 cursor+=n
             del vision
         torch.cuda.synchronize()

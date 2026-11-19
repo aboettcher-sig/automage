@@ -12,10 +12,18 @@ def main(argv=None):
         p.add_argument('--object-region-px',type=int,default=28,help='Target superpixel width in source pixels')
         p.add_argument('--object-compactness',type=float,default=12.)
         p.add_argument('--autocast-dtype',choices=['float16','bfloat16'],default=None)
+        p.add_argument('--output-mode',choices=['features','semantic'],default='features')
+        p.add_argument('--threshold',type=float,default=.5,help='Instance detection cutoff; semantic probabilities are always unthresholded')
+        if command=='classify':p.add_argument('--local-work',help='Local staging directory; stream inputs from --input and verified outputs back to --out')
     a=parser.parse_args(argv)
     cfg=Config(model=a.model,dictionary=a.dictionary,scale=a.scale,target_gsd=a.target_gsd,overlap=a.overlap,prompt_batch=a.prompt_batch,max_windows=a.max_windows,wall_seconds=a.wall_seconds,objects=a.objects,resume=a.resume,object_region_px=a.object_region_px,object_compactness=a.object_compactness,autocast_dtype=a.autocast_dtype)
+    cfg.output_mode=a.output_mode;cfg.threshold=a.threshold
     if a.command=='plan':
         info=plan(a.input,cfg);types=concepts(load_dictionary(cfg.dictionary));info.update(concepts=len(types),prompt_entries=sum(len(t['prompts']) for t in types),configuration=cfg.asdict());print(json.dumps(info,indent=2));return info
+    if a.local_work:
+        from .staging import classify_staged
+        result=classify_staged(a.input,a.out,a.local_work,cfg)
+        print(json.dumps(result,indent=2));return result
     from .pipeline import classify
     source=Path(a.input)
     if source.is_dir():

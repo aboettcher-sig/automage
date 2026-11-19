@@ -49,6 +49,9 @@ def export_outputs(source,out,types,objects=False):
 
 def _classify_diagnostics(source,out,config=None,concept_ids=None,model=None,deadline=None):
     cfg=(config or Config()).validate();source=Path(source).resolve();out=Path(out).resolve();start=time.monotonic();deadline=min(deadline or float('inf'),start+cfg.wall_seconds)
+    if cfg.output_mode=='semantic':
+        from .semantic import classify
+        return classify(source,out,cfg,concept_ids,model,deadline)
     dictionary=load_dictionary(cfg.dictionary);types=concepts(dictionary);selected=set(concept_ids or [t['id'] for t in types]);entries=[{'concept_index':i,'concept_id':t['id'],'class_id':t['class_id'],'prompt':p} for i,t in enumerate(types) if t['id'] in selected for p in t['prompts']]
     if not entries or selected-set(t['id'] for t in types):raise ValueError('Unknown or empty concept selection')
     info=plan(source,cfg);identity={'source_sha256':sha(source),'dictionary_sha256':sha(cfg.dictionary),'config':{k:v for k,v in cfg.asdict().items() if k!='resume'},'selected_concepts':sorted(selected),'model_path':str(Path(cfg.model).resolve())}

@@ -94,6 +94,16 @@ def classify(source,out,config=None,concept_ids=None,model=None,deadline=None):
     try:
         raw=_classify_diagnostics(source,work,cfg,concept_ids,model,deadline)
         budget()
+        if cfg.output_mode=='semantic':
+            from .semantic import OUTPUT_FILES
+            import shutil
+            for name in OUTPUT_FILES:
+                shutil.copyfile(work/name,out/name)
+            summary.update(raw)
+            summary.update(schema='semantic_probabilities_v1',source=str(source),
+                           working_directory=str(work),configuration=cfg.asdict(),
+                           provenance=json.loads((work/'provenance.json').read_text()))
+            return summary
         dictionary=load_dictionary(cfg.dictionary);types=concepts(dictionary)
         info=json.loads((work/'input.json').read_text())
         with rasterio.open(source) as src:rows,project,area_crs=features.collect(work,src,types,budget)

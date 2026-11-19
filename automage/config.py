@@ -42,6 +42,7 @@ class Config:
     prompt_batch: int = 8
     threshold: float = .5
     mask_threshold: float = .5
+    output_mode: str = 'features'
     scale: float = 1.
     target_gsd: float|None = None
     bands: tuple = (1,2,3)
@@ -64,7 +65,9 @@ class Config:
         if self.tile != 1008: raise ValueError('SAM3 model window is fixed at1008; alter scale/GSD, not model tile')
         if not 0<=self.overlap<.75 or self.prompt_batch<1 or not math.isfinite(self.scale) or self.scale<=0: raise ValueError('Invalid window configuration')
         if self.target_gsd is not None and (not math.isfinite(self.target_gsd) or self.target_gsd<=0):raise ValueError('target GSD must be finite and positive')
-        if not 0<self.threshold<1 or not 0<self.mask_threshold<1:raise ValueError('thresholds must be between0and1')
+        if not 0<=self.threshold<1 or not 0<self.mask_threshold<1:raise ValueError('detection threshold must be in [0,1); mask threshold in (0,1)')
+        if self.output_mode not in ('features','semantic'):raise ValueError('Unsupported output mode')
+        if self.output_mode=='semantic' and self.objects:raise ValueError('Semantic output does not create superpixel objects')
         if self.device!='cuda':raise ValueError('GPU inference required; CUDA API includes ROCm')
         if self.dtype not in ('float32','bfloat16'):raise ValueError('Unsupported dtype')
         if self.autocast_dtype not in (None,'float16','bfloat16'):raise ValueError('Unsupported autocast dtype')

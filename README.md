@@ -39,6 +39,36 @@ automage classify --input image.tif --out results --objects
 
 Omit `--objects` to generate features only. Add `--dictionary classes.json` to use a custom dictionary.
 
+### Server inputs with local processing
+
+Add `--local-work /path/on/local/disk` to stream a mounted server input locally,
+process it, and return verified outputs to the server:
+
+```bash
+automage classify --input /mounted/share/inputs --out /mounted/share/results \
+  --local-work /local/scratch/automage --dictionary classes.json --objects \
+  --autocast-dtype float16 --prompt-batch 8
+```
+
+The local directory must be empty for a new run. Input names and the normal
+`classification.gpkg`, feature rasters and `.work` directories are preserved.
+One input downloads ahead of one GPU worker; one CPU process exports and uploads
+the previous scene. Files stream in 4 MiB chunks. At most two output sets and
+three input scenes occupy local storage; available space is checked against the
+configured output allowance before starting.
+
+Server scene directories become visible only after all files pass checksum
+verification. Their `staging.json` records original input paths, settings and
+transfer checksums. Local scene files are removed only after publication succeeds.
+An interrupted upload leaves the complete local result available. Rerun the same
+command with `--resume` to retry the upload and skip verified completed scenes.
+Interrupted inference/export is retained for inspection; it is not a per-window
+checkpoint. Keep the local directory on persistent storage if it must survive a
+reboot. The mounted share must support directory renames.
+
+Staging does not change precision by itself. The FP16 option above is explicit;
+omit it when exact float32 reproduction is needed.
+
 ## Outputs
 
 - **GeoPackage** — detected features, optional superpixel objects, and their relationships.
@@ -56,3 +86,18 @@ the dictionary's class key for the plugin. Review edits use `class_final` and `r
 ## Demo
 
 Try the [demo notebook](notebooks/AutoMage_Demo.ipynb) locally or in Google Colab with a GPU runtime. It includes a sample GeoTIFF.
+
+## Continuous semantic probability output
+
+Use `--output-mode semantic --target-gsd 1 --threshold 0` with `classify`
+(including `--local-work` staging) to retain SAM3's semantic-head probabilities.
+`semantic_probabilities.tif` has one float32 band per exact prompt, on the
+inference grid, with NaN outside valid imagery. Probabilities are never gated by
+instance scores or binarized. Overlapping windows use the maximum per prompt.
+`prompts.json` records each band and its dictionary identities;
+`semantic_labels.tif` identifies the highest-probability band, and
+`semantic_probability.tif` records that probability. These are independent
+prompt scores, not probabilities normalized across the dictionary.
+
+This output mode produces semantic rasters rather than instance feature vectors
+or superpixels. The default `features` mode and its existing exports are unchanged.
