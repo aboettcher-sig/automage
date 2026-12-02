@@ -43,6 +43,8 @@ class Config:
     threshold: float = .5
     mask_threshold: float = .5
     output_mode: str = 'features'
+    semantic_dtype: str = 'float32'
+    semantic_work_copy: bool = True
     scale: float = 1.
     target_gsd: float|None = None
     bands: tuple = (1,2,3)
@@ -67,6 +69,7 @@ class Config:
         if self.target_gsd is not None and (not math.isfinite(self.target_gsd) or self.target_gsd<=0):raise ValueError('target GSD must be finite and positive')
         if not 0<=self.threshold<1 or not 0<self.mask_threshold<1:raise ValueError('detection threshold must be in [0,1); mask threshold in (0,1)')
         if self.output_mode not in ('features','semantic'):raise ValueError('Unsupported output mode')
+        if self.semantic_dtype not in ('float32','uint8'):raise ValueError('semantic_dtype must be float32 or uint8')
         if self.output_mode=='semantic' and self.objects:raise ValueError('Semantic output does not create superpixel objects')
         if self.device!='cuda':raise ValueError('GPU inference required; CUDA API includes ROCm')
         if self.dtype not in ('float32','bfloat16'):raise ValueError('Unsupported dtype')

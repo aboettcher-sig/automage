@@ -101,3 +101,26 @@ prompt scores, not probabilities normalized across the dictionary.
 
 This output mode produces semantic rasters rather than instance feature vectors
 or superpixels. The default `features` mode and its existing exports are unchanged.
+
+Add `--semantic-dtype uint8` to store both probability rasters as
+`round(probability * 254)`, with values 0–254 representing 0–1 and 255 reserved
+for nodata. Each probability band records GeoTIFF scale `1/254`, offset `0`, and
+quantization tags; the summary records the encoding too. Readers that return
+raw bytes must mask 255 and multiply by `1/254`. The maximum quantization error
+is `1/508` (about 0.00197). This reduces uncompressed probability storage to a
+quarter of float32; compressed size and write time depend on the imagery.
+
+Overlapping windows still use the per-prompt maximum, ignoring nodata.
+`semantic_labels.tif` remains uint16: 1-based prompt band IDs, 65535 for nodata,
+and 0 where every prompt rounded to zero. Rounding can create ties; the lowest
+band ID wins. Without `--semantic-dtype uint8`, float32 output remains the default.
+
+Add `--no-semantic-work-copy` to keep the three semantic rasters only in the
+scene output directory. The `.work` directory retains provenance and checksum
+references to those files, so verification, staging publication, and resume
+still check the rasters. Keep the scene and `.work` directories together.
+
+```bash
+automage classify --input image.tif --out results --output-mode semantic \
+  --semantic-dtype uint8 --no-semantic-work-copy
+```

@@ -95,10 +95,16 @@ def classify(source,out,config=None,concept_ids=None,model=None,deadline=None):
         raw=_classify_diagnostics(source,work,cfg,concept_ids,model,deadline)
         budget()
         if cfg.output_mode=='semantic':
-            from .semantic import OUTPUT_FILES
+            from .semantic import OUTPUT_FILES, RASTER_FILES
             import shutil
             for name in OUTPUT_FILES:
-                shutil.copyfile(work/name,out/name)
+                if not cfg.semantic_work_copy and name in RASTER_FILES:
+                    (work/name).replace(out/name)
+                else:
+                    shutil.copyfile(work/name,out/name)
+            if not cfg.semantic_work_copy:
+                raw['published_output_sha256']={name:raw['output_sha256'].pop(name) for name in RASTER_FILES}
+                write_json(work/'summary.json',raw)
             summary.update(raw)
             summary.update(schema='semantic_probabilities_v1',source=str(source),
                            working_directory=str(work),configuration=cfg.asdict(),

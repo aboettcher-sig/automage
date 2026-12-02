@@ -126,6 +126,9 @@ def upload(job):
     source_hash = next(r['sha256'] for r in job['sources'] if r['server'] == job['server_source'])
     if identity['source_sha256'] != source_hash or identity['dictionary_sha256'] != job['request']['dictionary_sha256']:
         raise ValueError('Classification source/dictionary differs from staged input')
+    if raw.get('published_output_sha256'):
+        from .semantic import verify_published_outputs
+        verify_published_outputs(work,raw,summary['output_sha256'])
     files = {}
     for prefix, directory, manifest in [('output', out, summary), ('work', work, raw)]:
         hashes = {**manifest['output_sha256'], 'summary.json': sha(directory / 'summary.json')}

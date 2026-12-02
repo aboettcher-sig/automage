@@ -13,11 +13,14 @@ def main(argv=None):
         p.add_argument('--object-compactness',type=float,default=12.)
         p.add_argument('--autocast-dtype',choices=['float16','bfloat16'],default=None)
         p.add_argument('--output-mode',choices=['features','semantic'],default='features')
+        p.add_argument('--semantic-dtype',choices=['float32','uint8'],default='float32',help='Semantic probability storage; uint8 uses round(p*254), with 255 nodata')
+        p.add_argument('--no-semantic-work-copy',action='store_true',help='Keep semantic rasters only in the output directory, with verification references in .work')
         p.add_argument('--threshold',type=float,default=.5,help='Instance detection cutoff; semantic probabilities are always unthresholded')
         if command=='classify':p.add_argument('--local-work',help='Local staging directory; stream inputs from --input and verified outputs back to --out')
     a=parser.parse_args(argv)
     cfg=Config(model=a.model,dictionary=a.dictionary,scale=a.scale,target_gsd=a.target_gsd,overlap=a.overlap,prompt_batch=a.prompt_batch,max_windows=a.max_windows,wall_seconds=a.wall_seconds,objects=a.objects,resume=a.resume,object_region_px=a.object_region_px,object_compactness=a.object_compactness,autocast_dtype=a.autocast_dtype)
     cfg.output_mode=a.output_mode;cfg.threshold=a.threshold
+    cfg.semantic_dtype=a.semantic_dtype;cfg.semantic_work_copy=not a.no_semantic_work_copy
     if a.command=='plan':
         info=plan(a.input,cfg);types=concepts(load_dictionary(cfg.dictionary));info.update(concepts=len(types),prompt_entries=sum(len(t['prompts']) for t in types),configuration=cfg.asdict());print(json.dumps(info,indent=2));return info
     if a.local_work:
