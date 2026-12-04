@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "note": "DWR physical-cover reduction from85 saved prompts, checked at native resolution on14 selection images plus8 existing material examples. Standard AutoMage maximum score; no scale fusion or irrigation inference. Empty context slots require separate DWR landscape masks.",
+  "classes": [
+    {
+      "id": "structures",
+      "name": "structures",
+      "irrigation_metadata": "NI",
+      "definition": "Houses, garages, sheds, decks, swing sets, and solar panels on a structure",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.000",
+          "name": "house",
+          "prompts": [
+            "house"
+          ]
+        },
+        {
+          "id": "combined.002",
+          "name": "playground equipment",
+          "prompts": [
+            "playground equipment"
+          ]
+        },
+        {
+          "id": "combined.030",
+          "name": "deck",
+          "prompts": [
+            "deck"
+          ]
+        },
+        {
+          "id": "combined.031",
+          "name": "shed",
+          "prompts": [
+            "shed"
+          ]
+        }
+      ],
+      "comparison_group": "structures"
+    },
+    {
+      "id": "roads",
+      "name": "roads",
+      "irrigation_metadata": "NI",
+      "definition": "Roads: gravel and asphalt",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.035",
+          "name": "asphalt pavement",
+          "prompts": [
+            "asphalt pavement"
+          ]
+        },
+        {
+          "id": "combined.036",
+          "name": "asphalt parking lot",
+          "prompts": [
+            "asphalt parking lot"
+          ]
+        },
+        {
+          "id": "combined.038",
+          "name": "gravel access road",
+          "prompts": [
+            "gravel access road"
+          ]
+        }
+      ],
+      "comparison_group": "hardscape"
+    },
+    {
+      "id": "concrete",
+      "name": "concrete",
+      "irrigation_metadata": "NI",
+      "definition": "Concrete, pavers, and brick",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.003",
+          "name": "sidewalk",
+          "prompts": [
+            "sidewalk"
+          ]
+        },
+        {
+          "id": "combined.006",
+          "name": "concrete path",
+          "prompts": [
+            "concrete path"
+          ]
+        },
+        {
+          "id": "combined.007",
+          "name": "concrete slab",
+          "prompts": [
+            "concrete slab"
+          ]
+        },
+        {
+          "id": "combined.039",
+          "name": "brick paving",
+          "prompts": [
+            "brick paving"
+          ]
+        },
+        {
+          "id": "combined.042",
+          "name": "concrete surface",
+          "prompts": [
+            "concrete surface"
+          ]
+        }
+      ],
+      "comparison_group": "hardscape"
+    },
+    {
+      "id": "impervious-other",
+      "name": "impervious other",
+      "irrigation_metadata": "NI",
+      "definition": "Other impervious objects: solar panels on the ground, tarps over pools, shade tarps, retention walls, fences, boulders, rocks, tennis courts, or movable objects presumably on impervious surfaces such as garbage bins, umbrellas, patio furniture, and trampolines",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.047",
+          "name": "fence",
+          "prompts": [
+            "fence"
+          ]
+        },
+        {
+          "id": "combined.048",
+          "name": "retaining wall",
+          "prompts": [
+            "retaining wall"
+          ]
+        },
+        {
+          "id": "combined.049",
+          "name": "tennis court",
+          "prompts": [
+            "tennis court"
+          ]
+        },
+        {
+          "id": "combined.050",
+          "name": "pool cover",
+          "prompts": [
+            "pool cover"
+          ]
+        },
+        {
+          "id": "combined.051",
+          "name": "patio furniture",
+          "prompts": [
+            "patio furniture"
+          ]
+        }
+      ],
+      "comparison_group": "hardscape"
+    },
+    {
+      "id": "artificial-turf",
+      "name": "artificial turf",
+      "irrigation_metadata": "NI",
+      "definition": "Artificial turf",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.052",
+          "name": "artificial turf",
+          "prompts": [
+            "artificial turf"
+          ]
+        }
+      ],
+      "comparison_group": "artificial_turf"
+    },
+    {
+      "id": "pools",
+      "name": "pools",
+      "irrigation_metadata": "II",
+      "definition": "Pools (inset or above ground), hot tubs, koi ponds, and man-made water features or fountains larger than 64 square feet",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.009",
+          "name": "swimming pool",
+          "prompts": [
+            "swimming pool"
+          ]
+        },
+        {
+          "id": "combined.053",
+          "name": "hot tub",
+          "prompts": [
+            "hot tub"
+          ]
+        },
+        {
+          "id": "combined.054",
+          "name": "fountain",
+          "prompts": [
+            "fountain"
+          ]
+        }
+      ],
+      "comparison_group": "water"
+    },
+    {
+      "id": "turf",
+      "name": "turf",
+      "irrigation_metadata": "II, INI",
+      "definition": "Manicured lawns, smooth in texture",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.010",
+          "name": "lawn",
+          "prompts": [
+            "lawn"
+          ]
+        },
+        {
+          "id": "combined.013",
+          "name": "mowed grass",
+          "prompts": [
+            "mowed grass"
+          ]
+        }
+      ],
+      "comparison_group": "turf"
+    },
+    {
+      "id": "canopy",
+      "name": "canopy",
+      "irrigation_metadata": "II, INI, NI",
+      "definition": "Shrubs, trees, and other vegetation large enough to cast shadows",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.019",
+          "name": "foliage",
+          "prompts": [
+            "foliage"
+          ]
+        },
+        {
+          "id": "combined.056",
+          "name": "shrub",
+          "prompts": [
+            "shrub"
+          ]
+        }
+      ],
+      "comparison_group": "canopy"
+    },
+    {
+      "id": "ground-cover",
+      "name": "ground cover",
+      "irrigation_metadata": "II, INI, NI",
+      "definition": "Ground cover such as landscaping mulch and rock, or coarse grasses that do not cast shadows",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.057",
+          "name": "landscaping mulch",
+          "prompts": [
+            "landscaping mulch"
+          ]
+        },
+        {
+          "id": "combined.058",
+          "name": "landscaping rock",
+          "prompts": [
+            "landscaping rock"
+          ]
+        },
+        {
+          "id": "combined.060",
+          "name": "dry grass",
+          "prompts": [
+            "dry grass"
+          ]
+        },
+        {
+          "id": "combined.062",
+          "name": "grassland",
+          "prompts": [
+            "grassland"
+          ]
+        },
+        {
+          "id": "combined.064",
+          "name": "pebbles",
+          "prompts": [
+            "pebbles"
+          ]
+        },
+        {
+          "id": "combined.084",
+          "name": "grass clump",
+          "prompts": [
+            "grass clump"
+          ]
+        }
+      ],
+      "comparison_group": "ground_cover"
+    },
+    {
+      "id": "bare-earth",
+      "name": "bare earth",
+      "irrigation_metadata": "II, INI, NI",
+      "definition": "Bare earth lacking vegetation. Must be between irrigated plantings or orchards to be considered irrigated",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.070",
+          "name": "dirt",
+          "prompts": [
+            "dirt"
+          ]
+        }
+      ],
+      "comparison_group": "bare_earth"
+    },
+    {
+      "id": "vehicles",
+      "name": "vehicles",
+      "irrigation_metadata": "II, INI, NI",
+      "definition": "Vehicles, tractors, or other movable objects such as garbage bins and umbrellas that retain the irrigation status of the land they are on",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.025",
+          "name": "car",
+          "prompts": [
+            "car"
+          ]
+        },
+        {
+          "id": "combined.026",
+          "name": "truck",
+          "prompts": [
+            "truck"
+          ]
+        },
+        {
+          "id": "combined.072",
+          "name": "tractor",
+          "prompts": [
+            "tractor"
+          ]
+        }
+      ],
+      "comparison_group": "movable_objects"
+    },
+    {
+      "id": "trampolines",
+      "name": "trampolines",
+      "irrigation_metadata": "II, INI, NI",
+      "definition": "Trampolines that retain the irrigation status of the land they are on",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.073",
+          "name": "trampoline",
+          "prompts": [
+            "trampoline"
+          ]
+        }
+      ],
+      "comparison_group": "movable_objects"
+    },
+    {
+      "id": "undeveloped-lands",
+      "name": "undeveloped lands",
+      "irrigation_metadata": "NI",
+      "definition": "Areas deemed not irrigated by humans. Abandoned urban lots or native landscapes containing trees, grasses, and wetlands",
+      "role": "context",
+      "types": [],
+      "comparison_group": "context"
+    },
+    {
+      "id": "horse-corrals",
+      "name": "horse corrals",
+      "irrigation_metadata": "NI",
+      "definition": "Horse corrals and arenas, usually round or oval. Generally smooth soil texture, may contain signs of watering",
+      "role": "context",
+      "types": [],
+      "comparison_group": "context"
+    },
+    {
+      "id": "open-water",
+      "name": "open water",
+      "irrigation_metadata": "NI",
+      "definition": "Ocean coastline, lakes, rivers, or retention ponds",
+      "role": "cover",
+      "types": [
+        {
+          "id": "combined.075",
+          "name": "pond",
+          "prompts": [
+            "pond"
+          ]
+        },
+        {
+          "id": "combined.076",
+          "name": "river",
+          "prompts": [
+            "river"
+          ]
+        }
+      ],
+      "comparison_group": "water"
+    },
+    {
+      "id": "agricultural-lands",
+      "name": "agricultural lands",
+      "irrigation_metadata": "NI",
+      "definition": "Large commercial agriculture identified by vegetation planted in rows (row crops, vineyards, nurseries), trees planted in formations or rows (fruit and nut orchards or nurseries), clear signs of management with irrigation or intention to irrigate (plowed, tilled, circular irrigation patterns, flood irrigation, presence of pivots or irrigation lines or discolored soils), or irrigated livestock pastureland",
+      "role": "context",
+      "types": [],
+      "comparison_group": "context"
+    }
+  ]
+}

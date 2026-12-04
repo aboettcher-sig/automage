@@ -1,0 +1,40 @@
+{
+  "origin": "CWCB coarse_to_fine_20261203/performance/implementation/current",
+  "adopted_run": "coarse_to_fine_20261203/application (four raw-input tiles)",
+  "baseline": "recovered_v019 plus class metadata and runtime-path fixes",
+  "excluded": [
+    "experimental context overlap",
+    "selected-mask trial",
+    "GPU probability codec option",
+    "research runners and reports"
+  ],
+  "source_sha256": {
+    "common.py": "b7ebc9860b6b2b0775bcbe10f83691c0eb50dbd1b83f6b6927d570a7364718e3",
+    "adapter.py": "bb727ee762568175002842812b5b4ca3add78d7c5ab35bf198afac349e18bc33",
+    "fast_scene.py": "49051c4f0476fa09e580a183a73a248dd4d4576f72c7b5fb63bc0f3be0760b5c",
+    "fast_inference.py": "df38b82d80a9c452dcda4b29aa016e737aa4e19837fa89b264e673630858641e",
+    "summary_state.py": "c95fb07961b5cc398259c5a4490329e6d9116ce8a8e6475d83d2bddf5bf76f5f",
+    "engine.py": "4a112de10ed128bba737e1bf9a6796b5746696611a5fb9dcba927ed73b56e83c",
+    "strategies.py": "23e41811147c43a409ecd9fdc8daee693b7526ab0bad43571c82e9d2b71ae456",
+    "objects.py": "d520e9ba3ce50620027c79a0b13f9fb676c9fc834336405c2411065a982707ed",
+    "export.py": "0cb5f3e814ada9996e1e938a220aff3c98695e932f0be0c053c0f4153e22abf6",
+    "storage.py": "0368d853e437e4c30c956bf031161f3b7da3cf12f7ceceb846aa5f690ff3c703",
+    "probability_codec.py": "9676ac05b241cec2562edec596a7a4692183d105f9075bb827f3c532f76481a1",
+    "class_metadata.py": "acab4128258e6a0a9af16246d8216f995cfdeb078a3274b0a353d620b403aa96",
+    "fast_decision.py": "5f7a74e11ec342f51adb4169e548a6ff8370b2fdb1e2c26239e28709b9f5cca3",
+    "run_pipeline.py": "e9f4d62e3a0c152d15a5e52a52dee4becc8160b524496bf1e86cefd5da46358f",
+    "export_probabilities.py": "e17816cd30ffbadbe90828ad491e5fcfc7ebe96f9db19289eba613c37dd8364e"
+  },
+  "source_preset_sha256": {
+    "policy.json": "95072e8b1bf147d05b5fd892ef4bf9d0105752301c19e59e2845f8df8770039f",
+    "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b",
+    "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3"
+  },
+  "packaged_preset_sha256": {
+    "policy.json": "5c0051d8c3010a2e83186713b642442ebb2e3322d086b348f125eff8ddcb3a15",
+    "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b",
+    "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3"
+  },
+  "configuration_changes": "Dictionary dimensions are dynamic. Original class-specific numeric ID lists are represented by configurable class names. Default behavior is preserved.",
+  "automage_parent_commit": "f3e52e6"
+}

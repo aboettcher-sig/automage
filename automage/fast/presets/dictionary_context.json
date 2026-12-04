@@ -1,0 +1,4450 @@
+{
+  "schema": 1,
+  "dictionary_id": "context_081",
+  "status": "locked",
+  "locked_on": "2026-11-18",
+  "scale": "coarse",
+  "gsd_m": 1.0,
+  "note": "Locked working dictionary for the coarse 1 m context pass, following the user request to lock this resolution and discuss next steps. Exact tested phrases and source identities are preserved. No medium-resolution evidence, semantic compatibility exclusions or final cover/irrigation assignments are encoded. Keep each prompt as a separate output. Revision requires a new numbered dictionary.",
+  "selection_basis": "Working selection from the separate coarse review, covering the observed housing, park, open-space, corridor, commercial and building-ground responses. The count is not an optimization target.",
+  "source": {
+    "dictionary": "context_080.json",
+    "dictionary_sha256": "38c65d84c50b79eb362978384ea75609fb26959cdfb77b01dffb3713b0f84043",
+    "review": "../runs/context_080/semantic_evaluation/space_review_coarse.html",
+    "evidence": "../runs/context_080/semantic_evaluation/space_prompt_summary_coarse.csv",
+    "evidence_sha256": "fc83d9e3dde331b97e0d832659abefaaa972a36c72562f8f8dbee73de0cf3429"
+  },
+  "classes": [
+    {
+      "id": "p0193",
+      "name": "neighborhood of detached houses",
+      "types": [
+        {
+          "id": "p0193",
+          "name": "neighborhood of detached houses",
+          "prompts": [
+            "neighborhood of detached houses"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_008",
+          "class": {
+            "id": "p012",
+            "name": "neighborhood of detached houses",
+            "family": "residential",
+            "level": "large",
+            "role": "whole_place",
+            "target": "residential neighborhood",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_009",
+          "class": {
+            "id": "p010",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_010",
+          "class": {
+            "id": "p016",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_011",
+          "class": {
+            "id": "p016",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_012",
+          "class": {
+            "id": "p009",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p006",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_014",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_015",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_016",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_017",
+          "class": {
+            "id": "p014",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_019",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_020",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_021",
+          "class": {
+            "id": "p014",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_023",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_024",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_025",
+          "class": {
+            "id": "p018",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_026",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_027",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_031",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_033",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_034",
+          "class": {
+            "id": "p007",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_035",
+          "class": {
+            "id": "p007",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_036",
+          "class": {
+            "id": "p007",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_037",
+          "class": {
+            "id": "p007",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_038",
+          "class": {
+            "id": "p007",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_040",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_045",
+          "class": {
+            "id": "p013",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_046",
+          "class": {
+            "id": "p011",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_047",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_048",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_051",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_052",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_053",
+          "class": {
+            "id": "p028",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_054",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_055",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p002",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_057",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_058",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_064",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_065",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_068",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_070",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_076",
+          "class": {
+            "id": "p004",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_077",
+          "class": {
+            "id": "p005",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_078",
+          "class": {
+            "id": "p004",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_079",
+          "class": {
+            "id": "p003",
+            "name": "neighborhood of detached houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 193
+    },
+    {
+      "id": "p0551",
+      "name": "rows of attached homes with shared grounds",
+      "types": [
+        {
+          "id": "p0551",
+          "name": "rows of attached homes with shared grounds",
+          "prompts": [
+            "rows of attached homes with shared grounds"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_045",
+          "class": {
+            "id": "p005",
+            "name": "rows of attached homes with shared grounds",
+            "target": "shared housing development",
+            "compatible_targets": [
+              "shared housing development",
+              "shared housing complex",
+              "residential neighborhood"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place_hypothesis",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p037",
+            "name": "rows of attached homes with shared grounds",
+            "target": "shared housing development",
+            "compatible_targets": [
+              "shared housing development",
+              "shared housing complex"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "family": "housing",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 551
+    },
+    {
+      "id": "p0112",
+      "name": "rows of attached houses with shared outdoor space",
+      "types": [
+        {
+          "id": "p0112",
+          "name": "rows of attached houses with shared outdoor space",
+          "prompts": [
+            "rows of attached houses with shared outdoor space"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_004",
+          "class": {
+            "id": "attached_housing_grounds",
+            "name": "attached housing grounds",
+            "family": "residential",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p017",
+            "name": "rows of attached houses with shared outdoor space",
+            "target": "shared housing complex",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "medium",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 112
+    },
+    {
+      "id": "p0083",
+      "name": "cluster of houses",
+      "types": [
+        {
+          "id": "p0083",
+          "name": "cluster of houses",
+          "prompts": [
+            "cluster of houses"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_003",
+          "class": {
+            "id": "cluster_of_houses",
+            "name": "cluster of houses",
+            "family": "residential",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_023",
+          "class": {
+            "id": "p004",
+            "name": "cluster of houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_024",
+          "class": {
+            "id": "p004",
+            "name": "cluster of houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_026",
+          "class": {
+            "id": "p004",
+            "name": "cluster of houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_027",
+          "class": {
+            "id": "p004",
+            "name": "cluster of houses",
+            "target": "residential neighborhood",
+            "compatible_targets": [
+              "residential neighborhood",
+              "shared housing complex",
+              "shared housing development"
+            ],
+            "context_families": [
+              "housing"
+            ],
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 83
+    },
+    {
+      "id": "p0411",
+      "name": "block of homes and businesses",
+      "types": [
+        {
+          "id": "p0411",
+          "name": "block of homes and businesses",
+          "prompts": [
+            "block of homes and businesses"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_019",
+          "class": {
+            "id": "p011",
+            "name": "block of homes and businesses",
+            "target": "mixed-use block",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 411
+    },
+    {
+      "id": "p0331",
+      "name": "neighborhood of apartment buildings",
+      "types": [
+        {
+          "id": "p0331",
+          "name": "neighborhood of apartment buildings",
+          "prompts": [
+            "neighborhood of apartment buildings"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_016",
+          "class": {
+            "id": "p006",
+            "name": "neighborhood of apartment buildings",
+            "target": "shared housing development",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p021",
+            "name": "neighborhood of apartment buildings",
+            "target": "shared housing development",
+            "role": "whole_place",
+            "family": "housing",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "shared housing development",
+              "shared housing complex"
+            ]
+          }
+        }
+      ],
+      "source_prompt_id": 331
+    },
+    {
+      "id": "p0111",
+      "name": "residential blocks of houses and gardens",
+      "types": [
+        {
+          "id": "p0111",
+          "name": "residential blocks of houses and gardens",
+          "prompts": [
+            "residential blocks of houses and gardens"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_004",
+          "class": {
+            "id": "residential_blocks",
+            "name": "residential blocks",
+            "family": "residential",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_006",
+          "class": {
+            "id": "residential_blocks",
+            "name": "residential blocks",
+            "family": "residential",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_007",
+          "class": {
+            "id": "residential_blocks",
+            "name": "residential blocks",
+            "family": "residential",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred",
+            "review_status": "provisional place",
+            "review_note": "Finds housing blocks with yards in C33539 and C35681, but misses these in large mosaics and varies with scale.",
+            "source_dictionary": "context_004.json"
+          }
+        },
+        {
+          "dictionary": "context_008",
+          "class": {
+            "id": "p008",
+            "name": "residential blocks of houses and gardens",
+            "family": "residential",
+            "level": "large",
+            "role": "whole_place",
+            "target": "residential neighborhood",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_009",
+          "class": {
+            "id": "p011",
+            "name": "residential blocks of houses and gardens",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_011",
+          "class": {
+            "id": "p017",
+            "name": "residential blocks of houses and gardens",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_012",
+          "class": {
+            "id": "p011",
+            "name": "residential blocks of houses and gardens",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p008",
+            "name": "residential blocks of houses and gardens",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_020",
+          "class": {
+            "id": "p004",
+            "name": "residential blocks of houses and gardens",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 111
+    },
+    {
+      "id": "p0282",
+      "name": "neighborhood of houses and yards",
+      "types": [
+        {
+          "id": "p0282",
+          "name": "neighborhood of houses and yards",
+          "prompts": [
+            "neighborhood of houses and yards"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p009",
+            "name": "neighborhood of houses and yards",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_014",
+          "class": {
+            "id": "p004",
+            "name": "neighborhood of houses and yards",
+            "target": "residential neighborhood",
+            "role": "whole_place",
+            "family": "residential",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 282
+    },
+    {
+      "id": "p0438",
+      "name": "park surrounded by houses",
+      "types": [
+        {
+          "id": "p0438",
+          "name": "park surrounded by houses",
+          "prompts": [
+            "park surrounded by houses"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_022",
+          "class": {
+            "id": "p011",
+            "name": "park surrounded by houses",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 438
+    },
+    {
+      "id": "p0117",
+      "name": "public park with lawns, trees and walking paths",
+      "types": [
+        {
+          "id": "p0117",
+          "name": "public park with lawns, trees and walking paths",
+          "prompts": [
+            "public park with lawns, trees and walking paths"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_004",
+          "class": {
+            "id": "park_grounds",
+            "name": "park grounds",
+            "family": "public",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_006",
+          "class": {
+            "id": "park_grounds",
+            "name": "park grounds",
+            "family": "public",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_007",
+          "class": {
+            "id": "park_grounds",
+            "name": "park grounds",
+            "family": "public",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred",
+            "review_status": "provisional place",
+            "review_note": "Includes more paths and planting at C33650 than lawn-only prompts. Other park extents and the coarse scale remain unreliable.",
+            "source_dictionary": "context_004.json"
+          }
+        },
+        {
+          "dictionary": "context_008",
+          "class": {
+            "id": "p021",
+            "name": "public park with lawns, trees and walking paths",
+            "family": "public",
+            "level": "large",
+            "role": "whole_place",
+            "target": "open-space park",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p001",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "public",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_014",
+          "class": {
+            "id": "p002",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "public",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_015",
+          "class": {
+            "id": "p036",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "park",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_017",
+          "class": {
+            "id": "p037",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_020",
+          "class": {
+            "id": "p006",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_023",
+          "class": {
+            "id": "p006",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_024",
+          "class": {
+            "id": "p006",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_026",
+          "class": {
+            "id": "p006",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_027",
+          "class": {
+            "id": "p006",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_031",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_033",
+          "class": {
+            "id": "p006",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_034",
+          "class": {
+            "id": "p002",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_035",
+          "class": {
+            "id": "p002",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_036",
+          "class": {
+            "id": "p002",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_037",
+          "class": {
+            "id": "p002",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_038",
+          "class": {
+            "id": "p002",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_040",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_047",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_048",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_051",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_052",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_054",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_055",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_057",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_058",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_064",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_065",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_068",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_070",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_079",
+          "class": {
+            "id": "p007",
+            "name": "public park with lawns, trees and walking paths",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "park and recreation grounds",
+              "pocket park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 117
+    },
+    {
+      "id": "p0506",
+      "name": "public recreation garden",
+      "types": [
+        {
+          "id": "p0506",
+          "name": "public recreation garden",
+          "prompts": [
+            "public recreation garden"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_039",
+          "class": {
+            "id": "p012",
+            "name": "public recreation garden",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "medium",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 506
+    },
+    {
+      "id": "p0501",
+      "name": "landscaped public garden",
+      "types": [
+        {
+          "id": "p0501",
+          "name": "landscaped public garden",
+          "prompts": [
+            "landscaped public garden"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_039",
+          "class": {
+            "id": "p007",
+            "name": "landscaped public garden",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "medium",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 501
+    },
+    {
+      "id": "p0650",
+      "name": "park around a pond",
+      "types": [
+        {
+          "id": "p0650",
+          "name": "park around a pond",
+          "prompts": [
+            "park around a pond"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_069",
+          "class": {
+            "name": "park around a pond",
+            "target": "park and recreation grounds",
+            "compatible_targets": [
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Entire visible place and associated grounds. No specific owner, legal boundary or irrigation status inferred. Features with wrong functional meaning remain rejected even if their geometry overlaps.",
+            "id": "p011"
+          }
+        }
+      ],
+      "source_prompt_id": 650
+    },
+    {
+      "id": "p0649",
+      "name": "creekside park",
+      "types": [
+        {
+          "id": "p0649",
+          "name": "creekside park",
+          "prompts": [
+            "creekside park"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_069",
+          "class": {
+            "name": "creekside park",
+            "target": "park and recreation grounds",
+            "compatible_targets": [
+              "park and recreation grounds",
+              "greenway"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "park",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Entire visible place and associated grounds. No specific owner, legal boundary or irrigation status inferred. Features with wrong functional meaning remain rejected even if their geometry overlaps.",
+            "id": "p010"
+          }
+        }
+      ],
+      "source_prompt_id": 649
+    },
+    {
+      "id": "p0278",
+      "name": "park with a pond and playground",
+      "types": [
+        {
+          "id": "p0278",
+          "name": "park with a pond and playground",
+          "prompts": [
+            "park with a pond and playground"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p002",
+            "name": "park with a pond and playground",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "public",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 278
+    },
+    {
+      "id": "p0424",
+      "name": "park with a playground",
+      "types": [
+        {
+          "id": "p0424",
+          "name": "park with a playground",
+          "prompts": [
+            "park with a playground"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_021",
+          "class": {
+            "id": "p011",
+            "name": "park with a playground",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_034",
+          "class": {
+            "id": "p006",
+            "name": "park with a playground",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_035",
+          "class": {
+            "id": "p006",
+            "name": "park with a playground",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_036",
+          "class": {
+            "id": "p006",
+            "name": "park with a playground",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_037",
+          "class": {
+            "id": "p006",
+            "name": "park with a playground",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_038",
+          "class": {
+            "id": "p006",
+            "name": "park with a playground",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park",
+              "park",
+              "pocket park",
+              "park and recreation grounds"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 424
+    },
+    {
+      "id": "p0090",
+      "name": "municipal park",
+      "types": [
+        {
+          "id": "p0090",
+          "name": "municipal park",
+          "prompts": [
+            "municipal park"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_003",
+          "class": {
+            "id": "municipal_park",
+            "name": "municipal park",
+            "family": "public",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_018",
+          "class": {
+            "id": "p032",
+            "name": "municipal park",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 90
+    },
+    {
+      "id": "p0123",
+      "name": "baseball field including the grass outfield and dirt infield",
+      "types": [
+        {
+          "id": "p0123",
+          "name": "baseball field including the grass outfield and dirt infield",
+          "prompts": [
+            "baseball field including the grass outfield and dirt infield"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_004",
+          "class": {
+            "id": "baseball_field",
+            "name": "baseball field",
+            "family": "recreation",
+            "level": "medium",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 123
+    },
+    {
+      "id": "p0269",
+      "name": "park with grassland and paths",
+      "types": [
+        {
+          "id": "p0269",
+          "name": "park with grassland and paths",
+          "prompts": [
+            "park with grassland and paths"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_011",
+          "class": {
+            "id": "p024",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "public",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_012",
+          "class": {
+            "id": "p014",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "public",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_031",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_040",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_047",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_048",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_051",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_052",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_053",
+          "class": {
+            "id": "p030",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_054",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_055",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p004",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_057",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_058",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_064",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_065",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_068",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_070",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_071",
+          "class": {
+            "id": "p016",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_072",
+          "class": {
+            "id": "p012",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_073",
+          "class": {
+            "id": "p012",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_074",
+          "class": {
+            "id": "p009",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_075",
+          "class": {
+            "id": "p009",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        },
+        {
+          "dictionary": "context_079",
+          "class": {
+            "id": "p006",
+            "name": "park with grassland and paths",
+            "target": "open-space park",
+            "role": "whole_place",
+            "family": "open_space",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "open-space park",
+              "open-space tract",
+              "greenbelt",
+              "greenway"
+            ],
+            "context_families": [
+              "open_space"
+            ]
+          }
+        }
+      ],
+      "source_prompt_id": 269
+    },
+    {
+      "id": "p0180",
+      "name": "vegetated road embankment",
+      "types": [
+        {
+          "id": "p0180",
+          "name": "vegetated road embankment",
+          "prompts": [
+            "vegetated road embankment"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_006",
+          "class": {
+            "id": "vegetated_road_embankment",
+            "name": "vegetated road embankment",
+            "family": "connections",
+            "level": "medium",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 180
+    },
+    {
+      "id": "p0499",
+      "name": "woodland recreation area",
+      "types": [
+        {
+          "id": "p0499",
+          "name": "woodland recreation area",
+          "prompts": [
+            "woodland recreation area"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_039",
+          "class": {
+            "id": "p004",
+            "name": "woodland recreation area",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "medium",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 499
+    },
+    {
+      "id": "p0057",
+      "name": "football field",
+      "types": [
+        {
+          "id": "p0057",
+          "name": "football field",
+          "prompts": [
+            "football field"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_002",
+          "class": {
+            "id": "football_field",
+            "name": "football field",
+            "family": "recreation",
+            "level": "medium",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 57
+    },
+    {
+      "id": "p0281",
+      "name": "park grounds with trees and paths",
+      "types": [
+        {
+          "id": "p0281",
+          "name": "park grounds with trees and paths",
+          "prompts": [
+            "park grounds with trees and paths"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_013",
+          "class": {
+            "id": "p005",
+            "name": "park grounds with trees and paths",
+            "target": "neighborhood park",
+            "role": "whole_place",
+            "family": "public",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 281
+    },
+    {
+      "id": "p0561",
+      "name": "vegetated highway verge",
+      "types": [
+        {
+          "id": "p0561",
+          "name": "vegetated highway verge",
+          "prompts": [
+            "vegetated highway verge"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_046",
+          "class": {
+            "id": "p004",
+            "name": "vegetated highway verge",
+            "target": "greenbelt",
+            "compatible_targets": [
+              "greenbelt",
+              "greenway",
+              "open-space tract"
+            ],
+            "context_families": [
+              "open_space"
+            ],
+            "family": "open_space",
+            "level": "medium",
+            "role": "whole_place_hypothesis",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Detect the whole linear roadside space; vegetation type, ownership, management and irrigation remain unknown. Individual trees, shrubs or grass patches are not accepted as complete contextual matches."
+          }
+        }
+      ],
+      "source_prompt_id": 561
+    },
+    {
+      "id": "p0129",
+      "name": "linear park along a trail",
+      "types": [
+        {
+          "id": "p0129",
+          "name": "linear park along a trail",
+          "prompts": [
+            "linear park along a trail"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_004",
+          "class": {
+            "id": "linear_park",
+            "name": "linear park",
+            "family": "connections",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 129
+    },
+    {
+      "id": "p0078",
+      "name": "road",
+      "types": [
+        {
+          "id": "p0078",
+          "name": "road",
+          "prompts": [
+            "road"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_002",
+          "class": {
+            "id": "road",
+            "name": "road",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_003",
+          "class": {
+            "id": "road",
+            "name": "road",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_005",
+          "class": {
+            "id": "road",
+            "name": "road",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_006",
+          "class": {
+            "id": "road",
+            "name": "road",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_007",
+          "class": {
+            "id": "road",
+            "name": "road",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "surrounding",
+            "irrigation_metadata": "Not inferred",
+            "review_status": "surrounding control",
+            "review_note": "Maps road surfaces to provide context; incomplete, especially at1m.",
+            "source_dictionary": "context_002.json"
+          }
+        }
+      ],
+      "source_prompt_id": 78
+    },
+    {
+      "id": "p0135",
+      "name": "network of walking paths",
+      "types": [
+        {
+          "id": "p0135",
+          "name": "network of walking paths",
+          "prompts": [
+            "network of walking paths"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_004",
+          "class": {
+            "id": "walking_paths",
+            "name": "walking paths",
+            "family": "connections",
+            "level": "medium",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 135
+    },
+    {
+      "id": "p0577",
+      "name": "retail warehouse park",
+      "types": [
+        {
+          "id": "p0577",
+          "name": "retail warehouse park",
+          "prompts": [
+            "retail warehouse park"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_050",
+          "class": {
+            "id": "p012",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Broad land-use descriptions are retrieval hypotheses. Geometry alone cannot establish density thresholds, tenure, institutional use, ownership or irrigation. Function and housing subtype must be visually consistent."
+          }
+        },
+        {
+          "dictionary": "context_051",
+          "class": {
+            "id": "p013",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_052",
+          "class": {
+            "id": "p013",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_053",
+          "class": {
+            "id": "p027",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_054",
+          "class": {
+            "id": "p013",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_055",
+          "class": {
+            "id": "p013",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p001",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_057",
+          "class": {
+            "id": "p013",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_058",
+          "class": {
+            "id": "p013",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_059",
+          "class": {
+            "id": "p004",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_060",
+          "class": {
+            "id": "p001",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_061",
+          "class": {
+            "id": "p001",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        },
+        {
+          "dictionary": "context_065",
+          "class": {
+            "id": "p017",
+            "name": "retail warehouse park",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center"
+            ],
+            "context_families": [
+              "commerce"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "commerce",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Retrieval phrase for a broad whole-site context. Specific land use, ownership, irrigation and density are not established by a footprint match."
+          }
+        }
+      ],
+      "source_prompt_id": 577
+    },
+    {
+      "id": "p0537",
+      "name": "retail area",
+      "types": [
+        {
+          "id": "p0537",
+          "name": "retail area",
+          "prompts": [
+            "retail area"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_044",
+          "class": {
+            "id": "p004",
+            "name": "retail area",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center",
+              "commercial service center",
+              "commercial site"
+            ],
+            "context_families": [
+              "business"
+            ],
+            "family": "business",
+            "level": "large",
+            "role": "whole_place_hypothesis",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Whole-site extent retrieval only. Housing tenure and specific business/medical use remain unverified; component-only masks do not establish the site."
+          }
+        }
+      ],
+      "source_prompt_id": 537
+    },
+    {
+      "id": "p0104",
+      "name": "retail parking area",
+      "types": [
+        {
+          "id": "p0104",
+          "name": "retail parking area",
+          "prompts": [
+            "retail parking area"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_003",
+          "class": {
+            "id": "retail_parking_area",
+            "name": "retail parking area",
+            "family": "commercial",
+            "level": "medium",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 104
+    },
+    {
+      "id": "p0346",
+      "name": "shopping center grounds",
+      "types": [
+        {
+          "id": "p0346",
+          "name": "shopping center grounds",
+          "prompts": [
+            "shopping center grounds"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_016",
+          "class": {
+            "id": "p025",
+            "name": "shopping center grounds",
+            "target": "shopping center",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p014",
+            "name": "shopping center grounds",
+            "target": "shopping center",
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "shopping center"
+            ]
+          }
+        }
+      ],
+      "source_prompt_id": 346
+    },
+    {
+      "id": "p0344",
+      "name": "shopping mall and its parking lot",
+      "types": [
+        {
+          "id": "p0344",
+          "name": "shopping mall and its parking lot",
+          "prompts": [
+            "shopping mall and its parking lot"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_016",
+          "class": {
+            "id": "p023",
+            "name": "shopping mall and its parking lot",
+            "target": "shopping center",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_056",
+          "class": {
+            "id": "p012",
+            "name": "shopping mall and its parking lot",
+            "target": "shopping center",
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "compatible_targets": [
+              "shopping center"
+            ]
+          }
+        }
+      ],
+      "source_prompt_id": 344
+    },
+    {
+      "id": "p0065",
+      "name": "commercial courtyard",
+      "types": [
+        {
+          "id": "p0065",
+          "name": "commercial courtyard",
+          "prompts": [
+            "commercial courtyard"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_002",
+          "class": {
+            "id": "commercial_courtyard",
+            "name": "commercial courtyard",
+            "family": "commercial",
+            "level": "medium",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 65
+    },
+    {
+      "id": "p0038",
+      "name": "construction site",
+      "types": [
+        {
+          "id": "p0038",
+          "name": "construction site",
+          "prompts": [
+            "construction site"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_001",
+          "class": {
+            "id": "construction_site",
+            "name": "construction site",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_002",
+          "class": {
+            "id": "construction_site",
+            "name": "construction site",
+            "family": "surroundings",
+            "level": "surrounding",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 38
+    },
+    {
+      "id": "p0631",
+      "name": "equipment storage yard",
+      "types": [
+        {
+          "id": "p0631",
+          "name": "equipment storage yard",
+          "prompts": [
+            "equipment storage yard"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_066",
+          "class": {
+            "id": "p008",
+            "name": "equipment storage yard",
+            "target": "industrial compound",
+            "compatible_targets": [
+              "industrial compound"
+            ],
+            "context_families": [
+              "industry"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "industry",
+            "level": "large",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "Whole work/storage compounds supported by visible layout. Specific operations, legal parcels, ownership and irrigation are not inferred. Equipment-specific or vehicle-specific output needs corresponding visual evidence."
+          }
+        }
+      ],
+      "source_prompt_id": 631
+    },
+    {
+      "id": "p0554",
+      "name": "cluster of shops and parking lots",
+      "types": [
+        {
+          "id": "p0554",
+          "name": "cluster of shops and parking lots",
+          "prompts": [
+            "cluster of shops and parking lots"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_045",
+          "class": {
+            "id": "p008",
+            "name": "cluster of shops and parking lots",
+            "target": "shopping center",
+            "compatible_targets": [
+              "shopping center",
+              "commercial service center",
+              "commercial site"
+            ],
+            "context_families": [
+              "business"
+            ],
+            "family": "business",
+            "level": "large",
+            "role": "whole_place_hypothesis",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 554
+    },
+    {
+      "id": "p0064",
+      "name": "business park",
+      "types": [
+        {
+          "id": "p0064",
+          "name": "business park",
+          "prompts": [
+            "business park"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_002",
+          "class": {
+            "id": "business_park",
+            "name": "business park",
+            "family": "commercial",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_017",
+          "class": {
+            "id": "p015",
+            "name": "business park",
+            "target": "commercial service block",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_018",
+          "class": {
+            "id": "p012",
+            "name": "business park",
+            "target": "industrial compound",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_019",
+          "class": {
+            "id": "p005",
+            "name": "business park",
+            "target": "commercial service site",
+            "role": "whole_place",
+            "family": "context",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_023",
+          "class": {
+            "id": "p017",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_024",
+          "class": {
+            "id": "p017",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_026",
+          "class": {
+            "id": "p017",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_027",
+          "class": {
+            "id": "p017",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_031",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_033",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_038",
+          "class": {
+            "id": "p009",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block"
+            ],
+            "context_families": [
+              "business"
+            ],
+            "family": "business",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_040",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_047",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_048",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_051",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_052",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_054",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_055",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_057",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_058",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_062",
+          "class": {
+            "id": "p014",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_063",
+          "class": {
+            "id": "p015",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_064",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_065",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_068",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_070",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        },
+        {
+          "dictionary": "context_079",
+          "class": {
+            "id": "p001",
+            "name": "business park",
+            "target": "commercial service block",
+            "compatible_targets": [
+              "commercial service block",
+              "commercial service center",
+              "commercial service site",
+              "commercial site",
+              "industrial compound",
+              "shopping center"
+            ],
+            "context_families": [
+              "business",
+              "industry"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "large",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 64
+    },
+    {
+      "id": "p0505",
+      "name": "community play space",
+      "types": [
+        {
+          "id": "p0505",
+          "name": "community play space",
+          "prompts": [
+            "community play space"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_039",
+          "class": {
+            "id": "p011",
+            "name": "community play space",
+            "target": "neighborhood park",
+            "compatible_targets": [
+              "neighborhood park"
+            ],
+            "context_families": [
+              "park"
+            ],
+            "family": "park",
+            "level": "medium",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 505
+    },
+    {
+      "id": "p0479",
+      "name": "automotive repair facility",
+      "types": [
+        {
+          "id": "p0479",
+          "name": "automotive repair facility",
+          "prompts": [
+            "automotive repair facility"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_030",
+          "class": {
+            "id": "p004",
+            "name": "automotive repair facility",
+            "target": "commercial service site",
+            "compatible_targets": [
+              "commercial service site",
+              "industrial compound",
+              "commercial service center",
+              "commercial service block"
+            ],
+            "context_families": [
+              "business"
+            ],
+            "role": "whole_place",
+            "family": "business",
+            "level": "medium",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 479
+    },
+    {
+      "id": "p0014",
+      "name": "cemetery",
+      "types": [
+        {
+          "id": "p0014",
+          "name": "cemetery",
+          "prompts": [
+            "cemetery"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_001",
+          "class": {
+            "id": "cemetery",
+            "name": "cemetery",
+            "family": "public",
+            "level": "large",
+            "role": "context",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 14
+    },
+    {
+      "id": "p0519",
+      "name": "auto salvage yard",
+      "types": [
+        {
+          "id": "p0519",
+          "name": "auto salvage yard",
+          "prompts": [
+            "auto salvage yard"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_042",
+          "class": {
+            "id": "p014",
+            "name": "auto salvage yard",
+            "target": "industrial compound",
+            "compatible_targets": [
+              "industrial compound",
+              "commercial service block"
+            ],
+            "context_families": [
+              "industry"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "industry",
+            "level": "medium",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "A matching whole-site footprint does not verify uncertain function, ownership or irrigation. Original target descriptions remain authoritative."
+          }
+        },
+        {
+          "dictionary": "context_049",
+          "class": {
+            "id": "p014",
+            "name": "auto salvage yard",
+            "target": "industrial compound",
+            "compatible_targets": [
+              "industrial compound",
+              "commercial service block"
+            ],
+            "context_families": [
+              "industry"
+            ],
+            "role": "whole_place_hypothesis",
+            "family": "industry",
+            "level": "medium",
+            "irrigation_metadata": "Not inferred",
+            "semantic_limit": "A matching whole-site footprint does not verify uncertain function, ownership or irrigation. Original target descriptions remain authoritative."
+          }
+        }
+      ],
+      "source_prompt_id": 519
+    },
+    {
+      "id": "p0512",
+      "name": "school and playground",
+      "types": [
+        {
+          "id": "p0512",
+          "name": "school and playground",
+          "prompts": [
+            "school and playground"
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "dictionary": "context_040",
+          "class": {
+            "id": "p022",
+            "name": "school and playground",
+            "target": "school campus",
+            "compatible_targets": [
+              "school campus"
+            ],
+            "context_families": [
+              "campus"
+            ],
+            "family": "campus",
+            "level": "large",
+            "role": "whole_place",
+            "irrigation_metadata": "Not inferred"
+          }
+        }
+      ],
+      "source_prompt_id": 512
+    }
+  ]
+}

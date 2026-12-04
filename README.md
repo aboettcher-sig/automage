@@ -39,6 +39,22 @@ automage classify --input image.tif --out results --objects
 
 Omit `--objects` to generate features only. Add `--dictionary classes.json` to use a custom dictionary.
 
+### Faster coarse-to-fine classification
+
+`classify-fast` uses coarse cover and context views to select native-resolution
+looks, then exports cover rasters, reconciled objects, GeoPackages and the full
+per-prompt semantic probabilities. It stages imagery locally and verifies
+publication before removing local data.
+
+```bash
+automage classify-fast --input /mounted/imagery/031_48-rgbi-7cm.tif \
+  --out /mounted/results/new_run --local-work /tmp/automage-new_run
+```
+
+Supply `--fine-dictionary cover.json` and `--context-dictionary places.json`
+to replace the included defaults. Use `--manifest tiles.json` for a batch.
+See [the process, configuration, outputs and measured timing](docs/fast-classification.md).
+
 ### Server inputs with local processing
 
 Add `--local-work /path/on/local/disk` to stream a mounted server input locally,

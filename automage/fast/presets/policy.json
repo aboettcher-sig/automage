@@ -1,0 +1,138 @@
+{
+  "version": "round_4",
+  "fusion": "coherent_view",
+  "dense_score": 0.25,
+  "dense_margin": 0.15,
+  "agreement_score": 0.1,
+  "native_budget": 8,
+  "audit_steps": [
+    3,
+    7
+  ],
+  "boundary_steps": [
+    2,
+    5
+  ],
+  "whole_object_views": 2,
+  "guided_views": 0,
+  "probe_large_objects": true,
+  "neighbor_context": true,
+  "neighbor_fine": true,
+  "object_completeness": true,
+  "object_consensus": true,
+  "changes": "Retain the third-round evidence fusion; keep unresolved/conflicting inspected areas eligible with diminishing revisit priority and reject near-duplicate requests. Preserve broad detections as explicit parents of distinct finer objects. Use road-supported subdivisions of residential context extents. Clip context only for local intersection calculations while retaining full parent geometry. Keep edge reliability in view selection; use unattenuated evidence for class acceptance.",
+  "semantic_context_groups": true,
+  "revisit_unresolved": true,
+  "hierarchical_groups": true,
+  "context_blocks": true,
+  "raw_class_evidence": true,
+  "class_roles": {
+    "fine": {
+      "small_feature_priority": [
+        "structures",
+        "roads",
+        "concrete",
+        "impervious other"
+      ],
+      "broad_object_probe": [
+        "structures",
+        "turf",
+        "canopy",
+        "ground cover",
+        "bare earth",
+        "open water"
+      ],
+      "separate_mask_parts": [
+        "structures",
+        "artificial turf",
+        "pools",
+        "vehicles",
+        "trampolines"
+      ]
+    },
+    "context": {
+      "complex_places": [
+        "neighborhood of detached houses",
+        "rows of attached homes with shared grounds",
+        "rows of attached houses with shared outdoor space",
+        "cluster of houses",
+        "block of homes and businesses",
+        "neighborhood of apartment buildings",
+        "residential blocks of houses and gardens",
+        "neighborhood of houses and yards",
+        "retail warehouse park",
+        "retail area",
+        "retail parking area",
+        "shopping center grounds",
+        "shopping mall and its parking lot",
+        "commercial courtyard",
+        "cluster of shops and parking lots",
+        "business park",
+        "community play space",
+        "automotive repair facility",
+        "school and playground"
+      ],
+      "subdivide_at_roads": [
+        "neighborhood of detached houses",
+        "rows of attached homes with shared grounds",
+        "rows of attached houses with shared outdoor space",
+        "cluster of houses",
+        "block of homes and businesses",
+        "neighborhood of apartment buildings",
+        "residential blocks of houses and gardens",
+        "neighborhood of houses and yards"
+      ]
+    }
+  },
+  "context_compatibility": {
+    "road": [
+      "roads",
+      "concrete",
+      "impervious other",
+      "canopy",
+      "ground cover",
+      "vehicles"
+    ],
+    "network of walking paths": [
+      "concrete",
+      "roads",
+      "ground cover",
+      "bare earth",
+      "canopy"
+    ],
+    "football field": [
+      "structures",
+      "concrete",
+      "impervious other",
+      "artificial turf",
+      "turf",
+      "canopy",
+      "ground cover",
+      "bare earth"
+    ],
+    "baseball field including the grass outfield and dirt infield": [
+      "structures",
+      "concrete",
+      "impervious other",
+      "artificial turf",
+      "turf",
+      "canopy",
+      "ground cover",
+      "bare earth"
+    ],
+    "vegetated road embankment": [
+      "turf",
+      "canopy",
+      "ground cover",
+      "bare earth",
+      "impervious other"
+    ],
+    "vegetated highway verge": [
+      "turf",
+      "canopy",
+      "ground cover",
+      "bare earth",
+      "impervious other"
+    ]
+  }
+}

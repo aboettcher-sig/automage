@@ -23,12 +23,13 @@ def metric_projection(src):
     return lambda geometry:transform_geometry(tr.transform,geometry),f'EPSG:{epsg}'
 
 
-def write_layer(path,layer,records,fields,crs):
+def write_layer(path,layer,records,fields,crs,*,spatial_index=None):
     """Explicit field types also produce usable empty GeoPackage layers."""
     geometries=np.asarray([r['geometry'].wkb for r in records],dtype=object)
     arrays=[np.asarray([r[name] for r in records],dtype=dtype) for name,dtype in fields.items()]
+    options={} if spatial_index is None else {'layer_options':{'SPATIAL_INDEX':'YES' if spatial_index else 'NO'}}
     pyogrio.raw.write(path,geometries,arrays,list(fields),driver='GPKG',layer=layer,
-                     geometry_type='MultiPolygon',promote_to_multi=True,crs=crs)
+                     geometry_type='MultiPolygon',promote_to_multi=True,crs=crs,**options)
 
 
 def collect(work,src,types,budget):

@@ -4,3 +4,8 @@ from .config import Config,load_dictionary
 def classify(*args,**kwargs):
     from .pipeline import classify as run
     return run(*args,**kwargs)
+
+def classify_fast(*args, **kwargs):
+    """Run the packaged coarse-to-fine workflow; see docs/fast-classification.md."""
+    from .fast import classify_fast as run
+    return run(*args, **kwargs)

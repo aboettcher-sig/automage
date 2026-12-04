@@ -17,7 +17,12 @@ def main(argv=None):
         p.add_argument('--no-semantic-work-copy',action='store_true',help='Keep semantic rasters only in the output directory, with verification references in .work')
         p.add_argument('--threshold',type=float,default=.5,help='Instance detection cutoff; semantic probabilities are always unthresholded')
         if command=='classify':p.add_argument('--local-work',help='Local staging directory; stream inputs from --input and verified outputs back to --out')
+    from .fast.options import add_arguments
+    add_arguments(sub.add_parser('classify-fast', help='Coarse-to-fine cover and object classification'))
     a=parser.parse_args(argv)
+    if a.command=='classify-fast':
+        from .fast import run_cli
+        return run_cli(a)
     cfg=Config(model=a.model,dictionary=a.dictionary,scale=a.scale,target_gsd=a.target_gsd,overlap=a.overlap,prompt_batch=a.prompt_batch,max_windows=a.max_windows,wall_seconds=a.wall_seconds,objects=a.objects,resume=a.resume,object_region_px=a.object_region_px,object_compactness=a.object_compactness,autocast_dtype=a.autocast_dtype)
     cfg.output_mode=a.output_mode;cfg.threshold=a.threshold
     cfg.semantic_dtype=a.semantic_dtype;cfg.semantic_work_copy=not a.no_semantic_work_copy
