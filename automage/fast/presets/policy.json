@@ -1,10 +1,10 @@
 {
-  "version": "round_4",
+  "version": "multiscale_r3",
   "fusion": "coherent_view",
   "dense_score": 0.25,
   "dense_margin": 0.15,
   "agreement_score": 0.1,
-  "native_budget": 8,
+  "native_budget": 2,
   "audit_steps": [
     3,
     7
@@ -19,8 +19,8 @@
   "neighbor_context": true,
   "neighbor_fine": true,
   "object_completeness": true,
-  "object_consensus": true,
-  "changes": "Retain the third-round evidence fusion; keep unresolved/conflicting inspected areas eligible with diminishing revisit priority and reject near-duplicate requests. Preserve broad detections as explicit parents of distinct finer objects. Use road-supported subdivisions of residential context extents. Clip context only for local intersection calculations while retaining full parent geometry. Keep edge reliability in view selection; use unattenuated evidence for class acceptance.",
+  "object_consensus": false,
+  "changes": "Experimental scale-specific physical-cover terms, two adaptive detail views, explicit disagreement priority, supported pool/vehicle precedence, full valid-pixel assignment and retained provenance. Existing broad context groups remain separate from cover.",
   "semantic_context_groups": true,
   "revisit_unresolved": true,
   "hierarchical_groups": true,
@@ -45,6 +45,39 @@
       "separate_mask_parts": [
         "structures",
         "artificial turf",
+        "pools",
+        "vehicles",
+        "trampolines"
+      ],
+      "protected_broad_surfaces": [
+        "artificial turf",
+        "turf",
+        "ground cover",
+        "open water"
+      ],
+      "hardscape_conflicts": [
+        "roads",
+        "concrete",
+        "impervious other"
+      ],
+      "water_conflicts": [
+        "turf",
+        "ground cover",
+        "bare earth"
+      ],
+      "water": [
+        "open water"
+      ],
+      "homogeneous_surfaces": [
+        "turf",
+        "ground cover",
+        "open water"
+      ],
+      "detail_feature_priority": [
+        "structures",
+        "roads",
+        "concrete",
+        "impervious other",
         "pools",
         "vehicles",
         "trampolines"
@@ -134,5 +167,175 @@
       "bare earth",
       "impervious other"
     ]
+  },
+  "multiscale": {
+    "dense_completion": true,
+    "protect_broad": true,
+    "stack": "hard",
+    "detail_budget": 2,
+    "detection_threshold": 0.5,
+    "class_thresholds": {
+      "concrete": 0.7,
+      "impervious other": 0.7,
+      "turf": 0.25,
+      "ground cover": 0.25,
+      "open water": 0.25
+    },
+    "terms": {
+      "broad": [
+        "building",
+        "asphalt road",
+        "lake",
+        "pond",
+        "water",
+        "lawn",
+        "mowed grass",
+        "vegetated ground",
+        "grassland",
+        "natural grassland",
+        "weedy vacant lot",
+        "foliage",
+        "bare ground",
+        "artificial turf",
+        "swimming pool",
+        "dirt"
+      ],
+      "medium": [
+        "house",
+        "building roof",
+        "playground equipment",
+        "deck",
+        "shed",
+        "asphalt road",
+        "asphalt parking lot",
+        "gravel road",
+        "sidewalk",
+        "concrete path",
+        "brick paving",
+        "tennis court",
+        "fence",
+        "artificial turf",
+        "synthetic grass",
+        "swimming pool",
+        "hot tub",
+        "lawn",
+        "mowed grass",
+        "park lawn",
+        "vegetated ground",
+        "tree",
+        "shrub",
+        "landscaping mulch",
+        "landscaping rock",
+        "dry grass",
+        "grassland",
+        "weedy vacant lot",
+        "bare ground",
+        "dirt",
+        "car",
+        "truck",
+        "trampoline",
+        "lake",
+        "pond",
+        "water",
+        "foliage"
+      ],
+      "detail": [
+        "house",
+        "roof",
+        "playground equipment",
+        "deck",
+        "shed",
+        "asphalt road",
+        "gravel road",
+        "sidewalk",
+        "concrete pavement",
+        "brick paving",
+        "fence",
+        "retaining wall",
+        "tennis court",
+        "pool cover",
+        "patio furniture",
+        "artificial turf",
+        "swimming pool",
+        "hot tub",
+        "fountain",
+        "lawn",
+        "mowed grass",
+        "foliage",
+        "shrub",
+        "landscaping mulch",
+        "landscaping rock",
+        "dry grass",
+        "grass clump",
+        "bare ground",
+        "car",
+        "truck",
+        "trampoline",
+        "water"
+      ]
+    },
+    "presence_exponent": 1.0,
+    "rendering_reference": {
+      "bouldercentral7": [
+        [
+          6294.0,
+          49418.0
+        ],
+        [
+          6598.5,
+          48108.5
+        ],
+        [
+          6963.5,
+          45280.0
+        ]
+      ],
+      "goldencentral14": [
+        [
+          4848.0,
+          50796.25
+        ],
+        [
+          6256.0,
+          50315.5
+        ],
+        [
+          7058.25,
+          49191.0
+        ]
+      ]
+    },
+    "minimum_rendering_span_ratio": 0.25,
+    "homogeneous_early_stop": true,
+    "connected_water_identity": true,
+    "challenge_coarse_conflicts": true,
+    "intersecting_instances_only": true,
+    "stack_order": [
+      "pools",
+      "vehicles"
+    ],
+    "stack_confidence": 0.7,
+    "family_prompts": {
+      "vegetated ground": {
+        "family": "vegetation",
+        "members": [
+          "turf",
+          "canopy"
+        ],
+        "fallback": "ground cover"
+      }
+    },
+    "context_competition": {
+      "prompt": "football field",
+      "from_class": "impervious other",
+      "to_class": "artificial turf",
+      "minimum_context": 0.5,
+      "minimum_cover": 0.3,
+      "relative_cover": 0.65
+    },
+    "rendering_source_families": {
+      "us-co-boulder-2025": "bouldercentral7",
+      "n39w105-us-co-golden-2025": "goldencentral14"
+    }
   }
 }

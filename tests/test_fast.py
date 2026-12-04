@@ -164,3 +164,88 @@ def test_vector_export_builds_its_indexes_once(tmp_path):
                 assert db.execute(f'SELECT COUNT(*) FROM rtree_{layer}_{column}').fetchone()[0] == count
     finally:
         objects.ROOT = original_root
+
+
+def test_multiscale_default_prompt_routing_and_family_evidence(tmp_path):
+    env = {**os.environ, 'AUTOMAGE_RUN_ROOT': str(tmp_path)}
+    for kind in ['fine', 'context']:
+        (tmp_path / f'dictionary_{kind}.json').write_bytes((PRESETS / f'dictionary_{kind}.json').read_bytes())
+    subprocess.run([sys.executable, '-c', '''
+import numpy as np
+from automage.fast.multiscale import route_entries, filter_result, fields
+assert [len(route_entries('fine',r)) for r in [1.,.3,.1]]==[16,37,32]
+a=route_entries('fine',1.)
+assert a[0]['prompt']=='building' and a[0]['class_id']==1
+assert next(e for e in a if e['prompt']=='water')['detection_threshold']==.25
+assert next(e for e in route_entries('fine',.3) if e['prompt']=='tennis court')['detection_threshold']==.7
+g=next(e for e in a if e['prompt']=='vegetated ground')
+assert g['class_id']==0 and g['family_support']=='vegetation'
+r={'entries':[g], 'probabilities':np.full((1,1008,1008),.75,'float16'),
+   'presence':[1.], 'records':[], 'masks':np.empty((0,1008,126),'uint8')}
+p,s=fields(r)
+assert (p[9]==.75).all() and not p[7].any() and not p[0].any()
+# No instance survives, but its continuous semantic evidence is retained.
+e=next(e for e in a if e['prompt']=='water')
+r['records']=[{**e,'score':.2}];r['masks']=np.ones((1,1008,126),'uint8')
+original=r['probabilities'].copy();filter_result(r,[e])
+assert not r['records'] and np.array_equal(r['probabilities'],original)
+'''], env=env, check=True)
+
+
+def test_multiscale_custom_dictionary_and_named_identity_rules(tmp_path):
+    fine = {'classes': [
+        {'name': 'water', 'types': [{'id': 'w', 'prompts': ['water']}]},
+        {'name': 'solar array', 'types': [{'id': 's', 'prompts': ['solar panel']}]},
+        {'name': 'roof', 'types': [{'id': 'r', 'prompts': ['roof']}]}]}
+    (tmp_path/'dictionary_fine.json').write_text(json.dumps(fine))
+    (tmp_path/'dictionary_context.json').write_bytes((PRESETS/'dictionary_context.json').read_bytes())
+    policy=json.loads((PRESETS/'policy.json').read_text())
+    policy['class_roles']['fine']['water']=['water']
+    policy['multiscale']['class_thresholds']={'water':.2,'solar array':.8}
+    (tmp_path/'policy.json').write_text(json.dumps(policy))
+    env={**os.environ,'AUTOMAGE_RUN_ROOT':str(tmp_path),'AUTOMAGE_POLICY':str(tmp_path/'policy.json')}
+    subprocess.run([sys.executable,'-c','''
+import numpy as np
+from automage.fast.multiscale import route_entries, threshold
+from automage.fast.identities import identities
+assert threshold(1)==.2 and threshold(2)==.8
+for scale in [1.,.3,.1]:
+ e=route_entries('fine',scale)
+ assert any(x['prompt']=='solar panel' and x['class_id']==2 for x in e)
+ assert all(x['class_id']<=3 for x in e)
+c=np.array([[1,1,0,1],[1,0,0,1]],'uint8')
+ids,meta=identities(c,{},np.zeros((*c.shape,3),'uint8'),workers=1)
+assert len(meta)==2 and ids[0,0]==ids[1,0] and ids[0,3]==ids[1,3]
+assert ids[0,0]!=ids[0,3] and all(m['class_id']==1 for m in meta.values())
+'''],env=env,check=True)
+
+
+def test_grouped_geometry_preserves_masks_and_skips_outside_only(tmp_path, monkeypatch):
+    from automage.fast import geometry
+    from shapely.geometry import box
+    folder=tmp_path/'raw/tile/view';folder.mkdir(parents=True)
+    metadata={'rect':[-10,0,1008,1008],'kind':'fine'}
+    (folder/'complete.json').write_text(json.dumps(metadata))
+    masks=[];records=[]
+    for rect in [(0,0,20,20),(12,4,28,24),(0,40,5,45)]:
+        l,t,r,b=rect;a=np.zeros((1008,1008),'uint8');a[t:b,l:r]=1
+        masks.append(np.packbits(a,axis=1));records.append({'bbox':rect,'class_id':1,'score':.9,'prompt':'building','truncated':False})
+    monkeypatch.setattr(geometry,'load_result',lambda path:{'records':records,'masks':masks})
+    rows=geometry.observations([folder])
+    found={row['mask']:row['geometry'] for row in rows}
+    assert set(found)=={0,1}
+    assert found[0].equals(box(-10,0,10,20))
+    assert found[1].equals(box(2,4,18,24))
+
+
+@pytest.mark.parametrize('invalid', [-.1, 1., float('nan')])
+def test_multiscale_confidence_rejected_before_staging(tmp_path, invalid):
+    policy=json.loads((PRESETS/'policy.json').read_text())
+    policy['multiscale']['class_thresholds']['turf']=invalid
+    path=tmp_path/'policy.json';path.write_text(json.dumps(policy))
+    source=tmp_path/'001_002.tif';source.touch()
+    args=parser().parse_args(['--input',str(source),'--out',str(tmp_path/'server'),
+                             '--local-work',str(tmp_path/'local'),'--policy',str(path)])
+    with pytest.raises(ValueError,match='Detection confidence'):
+        validate(args)
+    assert not (tmp_path/'local').exists()

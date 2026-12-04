@@ -1,40 +1,103 @@
 {
-  "origin": "CWCB coarse_to_fine_20261203/performance/implementation/current",
-  "adopted_run": "coarse_to_fine_20261203/application (four raw-input tiles)",
-  "baseline": "recovered_v019 plus class metadata and runtime-path fixes",
-  "excluded": [
-    "experimental context overlap",
-    "selected-mask trial",
-    "GPU probability codec option",
-    "research runners and reports"
-  ],
-  "source_sha256": {
-    "common.py": "b7ebc9860b6b2b0775bcbe10f83691c0eb50dbd1b83f6b6927d570a7364718e3",
-    "adapter.py": "bb727ee762568175002842812b5b4ca3add78d7c5ab35bf198afac349e18bc33",
-    "fast_scene.py": "49051c4f0476fa09e580a183a73a248dd4d4576f72c7b5fb63bc0f3be0760b5c",
-    "fast_inference.py": "df38b82d80a9c452dcda4b29aa016e737aa4e19837fa89b264e673630858641e",
-    "summary_state.py": "c95fb07961b5cc398259c5a4490329e6d9116ce8a8e6475d83d2bddf5bf76f5f",
-    "engine.py": "4a112de10ed128bba737e1bf9a6796b5746696611a5fb9dcba927ed73b56e83c",
-    "strategies.py": "23e41811147c43a409ecd9fdc8daee693b7526ab0bad43571c82e9d2b71ae456",
-    "objects.py": "d520e9ba3ce50620027c79a0b13f9fb676c9fc834336405c2411065a982707ed",
-    "export.py": "0cb5f3e814ada9996e1e938a220aff3c98695e932f0be0c053c0f4153e22abf6",
-    "storage.py": "0368d853e437e4c30c956bf031161f3b7da3cf12f7ceceb846aa5f690ff3c703",
-    "probability_codec.py": "9676ac05b241cec2562edec596a7a4692183d105f9075bb827f3c532f76481a1",
-    "class_metadata.py": "acab4128258e6a0a9af16246d8216f995cfdeb078a3274b0a353d620b403aa96",
-    "fast_decision.py": "5f7a74e11ec342f51adb4169e548a6ff8370b2fdb1e2c26239e28709b9f5cca3",
-    "run_pipeline.py": "e9f4d62e3a0c152d15a5e52a52dee4becc8160b524496bf1e86cefd5da46358f",
-    "export_probabilities.py": "e17816cd30ffbadbe90828ad491e5fcfc7ebe96f9db19289eba613c37dd8364e"
+  "origin": "CWCB/fast_multiscale_20261204/versions/r3",
+  "adopted_run": "fast_multiscale_20261204/trials/r3 (16 tiles)",
+  "previous_package_commit": "3b6385f4987cced8cc627fe5ee2b892ecde76848",
+  "previous_origin": {
+    "origin": "CWCB coarse_to_fine_20261203/performance/implementation/current",
+    "adopted_run": "coarse_to_fine_20261203/application (four raw-input tiles)",
+    "baseline": "recovered_v019 plus class metadata and runtime-path fixes",
+    "excluded": [
+      "experimental context overlap",
+      "selected-mask trial",
+      "GPU probability codec option",
+      "research runners and reports"
+    ],
+    "source_sha256": {
+      "common.py": "b7ebc9860b6b2b0775bcbe10f83691c0eb50dbd1b83f6b6927d570a7364718e3",
+      "adapter.py": "bb727ee762568175002842812b5b4ca3add78d7c5ab35bf198afac349e18bc33",
+      "fast_scene.py": "49051c4f0476fa09e580a183a73a248dd4d4576f72c7b5fb63bc0f3be0760b5c",
+      "fast_inference.py": "df38b82d80a9c452dcda4b29aa016e737aa4e19837fa89b264e673630858641e",
+      "summary_state.py": "c95fb07961b5cc398259c5a4490329e6d9116ce8a8e6475d83d2bddf5bf76f5f",
+      "engine.py": "4a112de10ed128bba737e1bf9a6796b5746696611a5fb9dcba927ed73b56e83c",
+      "strategies.py": "23e41811147c43a409ecd9fdc8daee693b7526ab0bad43571c82e9d2b71ae456",
+      "objects.py": "d520e9ba3ce50620027c79a0b13f9fb676c9fc834336405c2411065a982707ed",
+      "export.py": "0cb5f3e814ada9996e1e938a220aff3c98695e932f0be0c053c0f4153e22abf6",
+      "storage.py": "0368d853e437e4c30c956bf031161f3b7da3cf12f7ceceb846aa5f690ff3c703",
+      "probability_codec.py": "9676ac05b241cec2562edec596a7a4692183d105f9075bb827f3c532f76481a1",
+      "class_metadata.py": "acab4128258e6a0a9af16246d8216f995cfdeb078a3274b0a353d620b403aa96",
+      "fast_decision.py": "5f7a74e11ec342f51adb4169e548a6ff8370b2fdb1e2c26239e28709b9f5cca3",
+      "run_pipeline.py": "e9f4d62e3a0c152d15a5e52a52dee4becc8160b524496bf1e86cefd5da46358f",
+      "export_probabilities.py": "e17816cd30ffbadbe90828ad491e5fcfc7ebe96f9db19289eba613c37dd8364e"
+    },
+    "source_preset_sha256": {
+      "policy.json": "95072e8b1bf147d05b5fd892ef4bf9d0105752301c19e59e2845f8df8770039f",
+      "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b",
+      "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3"
+    },
+    "packaged_preset_sha256": {
+      "policy.json": "5c0051d8c3010a2e83186713b642442ebb2e3322d086b348f125eff8ddcb3a15",
+      "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b",
+      "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3"
+    },
+    "configuration_changes": "Dictionary dimensions are dynamic. Original class-specific numeric ID lists are represented by configurable class names. Default behavior is preserved.",
+    "automage_parent_commit": "f3e52e6"
   },
+  "source_snapshot": {
+    "frozen_utc": "2026-12-04T21:48:43Z",
+    "selected_using": "87 development points and four diagnostic scenes; reserved R2 predictions not inspected for this revision",
+    "policy_sha256": "1a277cdfaec415dfebb86dd42bf84235272ff511f166b792026b8c20de10cb2f",
+    "code_sha256": {
+      "prepare.py": "1d37d9ab9bcbc04e74982323daa5cfa349cedaf0db30418c08f281639c9e4e40",
+      "adapter_screen.py": "d1cb214a1ed52a1fc7cd89b9098e66c0c8f9c8139a11c557956f1c786084a728",
+      "screen.py": "27cc6d59b0c034c29e043e40274c7eb03480aa25a73eedf8bbdff7938076c510",
+      "select_fresh.py": "539ab69504fb35f1c9b9728523290e00efd9d3ab4714f633111e3eb4079d518a",
+      "preview_fresh.py": "665859e28f511e42035bdbd4ee7b947a33560a387c48bf9be61f07dc3355029d",
+      "screen_v1.py": "d26a923d0d10017022e767e77f86571f593e527b125c3080a58039e8d9dc92a1",
+      "screen_v2.py": "bfdf290964cf87ed324ce955a8fa8169aebf4d8a0ef52d7d3b5628e5194d0ec3",
+      "screen_scene.py": "e10ae68ffce4b08b8482d43017f66169f23e717273bb6b2ee4d776c092aa50d7",
+      "experimental.py": "54bd3923400576f2e9a01067db131acfae6a122ce185381a8ae696b58ab7bf49",
+      "experimental_inference.py": "a0a411b3352b9a75cd7d331b81abb4b5c6b09d4c2f6e8fcd6b27b719d92e68b3",
+      "run_experiment.py": "a3339779ecfb9e49cb5b7d3854eb1734ce0fa5a710f167e4eefc5fa70a337401",
+      "analyze_screen.py": "a526f5595270985b20c1d61c911f120147023708b4ebf0707c9324c797381ac7",
+      "experimental_export.py": "bc08da7cf457739f07490353f9ab6c826d5475c83ae7e3ac1419ba86946aca65",
+      "queue_trials.py": "6fdb2c7ccf1609517a7fe7a836c7c2d1c0f3182f8de864a59688b4f8fef4721a",
+      "render_probe.py": "67fbb922719bcf170b0b08f44d93e76bdf402d812a359f624e19a7a2758b23b2",
+      "reference_previews.py": "509ed1cb28404fbc3815ab1472c869a6dc1bd13399ff8a80ad7ebeb4cf49631d",
+      "finalize_references.py": "9bc5cb0e738112b09976784b01f8530bee44d844814eb2e8d3deaa137172c32e",
+      "evaluate_outputs.py": "a0b2cb1c7b4d184b5591e7012c868279290fbbb8c9cdee26b3251f84b997543c",
+      "search_rules.py": "7a36c261b9a8c76e880bcb877a682df324329c561bc2cad50b3fe059abbf8f2c",
+      "rank_geography.py": "0560476202bdada538b46594f9714e706e68ea8f1cfcaa77847bcfcd26d287b7",
+      "queue_analysis.py": "211db5dafbd751b77276e0a18454f5bf93aa19b8e5ade232203afc20479c616f",
+      "plot_screen.py": "1bb386dcb9d0e99743a2b1b9365132bfe0f34c0237903bd4a608bd3e86be5e32",
+      "experimental_identities.py": "01dd95486ae9320d1b47a1232464105124f0505af5fea94e93b0f44f6d095553",
+      "experimental_geometry.py": "16eddff3253cc604cd0f74c1a2f9fceb6fcc48ca32a084e4ee496e4dabcc8376",
+      "profile_geometry.py": "98fab70f8a51ff87c5a5f49499e112b4d23d2b45da9c7605f9f5cd4094efc178",
+      "grouped_geometry.py": "d81646b0a804e92531ad431a09a84ec4b7308d6a4c8fecd161369823fa9074e0",
+      "test_grouped_geometry.py": "58231ea3c1420ac9f79b33d599e02ad9177582076e32e472cafbd41f5b5f65f7",
+      "queue_r2.py": "db1f01cc8d0c49ac797cbfec641da86ef6e5ec170ac66ad9c33ebd66579df391",
+      "build_report.py": "d78ed2a4e1a9ea490a02b13a29af4cbff114aaa64fe0c08f4ef7cd5b947c4498",
+      "object_comparisons.py": "81c0a69a21c0e13e03b35fae6c31dc7a3e2fd1e1a5b86adc5466539e22e032da",
+      "search_scale_confidence.py": "3b62090f50756c0a498931dcb13e2f959dfc43f0d9661c0bca49e7cd8923743f",
+      "field_evidence.py": "0cd857fdef64be9c782404ea11b646253d744897cbd608700d13436f4adc93bb",
+      "test_context_competition.py": "611378516723a0fde8d2008853fc93219e2a7388d90a3e359ebc7c91fe501234"
+    }
+  },
+  "integration_changes": [
+    "Standard classify-fast uses R3 as its default.",
+    "Class-specific rules use names and dynamic class counts.",
+    "The supplied dictionary is authoritative; no external prompt pool.",
+    "Default dictionary contains all 46 routed cover phrases; scale order preserves the experiment.",
+    "Source-family rendering settings apply to single inputs as well as manifests.",
+    "Complete raster, object, context, probability and timing outputs retained."
+  ],
   "source_preset_sha256": {
-    "policy.json": "95072e8b1bf147d05b5fd892ef4bf9d0105752301c19e59e2845f8df8770039f",
+    "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3",
     "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b",
-    "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3"
+    "policy.json": "1a277cdfaec415dfebb86dd42bf84235272ff511f166b792026b8c20de10cb2f"
   },
   "packaged_preset_sha256": {
-    "policy.json": "5c0051d8c3010a2e83186713b642442ebb2e3322d086b348f125eff8ddcb3a15",
-    "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b",
-    "dictionary_fine.json": "c30b8578b7000b648b0552214ca79198468bea7a3518a5b713ea524ed7ef26d3"
-  },
-  "configuration_changes": "Dictionary dimensions are dynamic. Original class-specific numeric ID lists are represented by configurable class names. Default behavior is preserved.",
-  "automage_parent_commit": "f3e52e6"
+    "policy.json": "109ff806497be9dde3f495487059c122df2e23840dfe0699271a31279d339474",
+    "dictionary_fine.json": "f39c3996ca6647ee8aef30612e35fb08d96b1b84a51af20c7a3991286d22224f",
+    "dictionary_context.json": "2cd485831e20737ccb3849fc4cbe2fe62ba092397354ad5ac732459c650a612b"
+  }
 }

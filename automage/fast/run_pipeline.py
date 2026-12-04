@@ -1,4 +1,4 @@
-"""Bounded input, GPU and complete-output stages for the frozen window policy."""
+"""Bounded input, GPU and complete-output stages for multiscale classification."""
 import argparse
 import json
 import os
@@ -56,10 +56,13 @@ def main(argv=None):
         import torch
         from scipy import ndimage as ndi
         from .fast_inference import FastInference
-        from .summary_state import SummaryState, SUMMARIES, QUALITY
+        from .multiscale import SummaryState
+        from .summary_state import SUMMARIES, QUALITY
         from .storage import Publisher, EvidenceWriter, RESULTS, FIELDS, METADATA, PROJECTIONS, TRANSFER_GATE, cleanup_scene
-        from .objects import observations, context_regions, reconcile, identities
-        from .strategies import run_strategy
+        from .objects import context_regions, reconcile
+        from .geometry import observations
+        from .identities import identities
+        from .multiscale import run_strategy
         from .export import export,write_class_products
         from .adapter import CombinedSam
         from automage.config import Config
@@ -109,6 +112,15 @@ def main(argv=None):
                         'gsd_m': gsd,
                         'stretch': rendering(ds, [1, 2, 3]), 'round': 1,
                         'policy': policy['version'], 'role': 'application'}
+            families=policy.get('multiscale',{}).get('rendering_source_families',{})
+            if not info.get('family'):
+                for component,family in families.items():
+                    if component in source.parts:info['family']=family;break
+            reference=policy.get('multiscale',{}).get('rendering_reference',{}).get(info.get('family',info['id'].split('_')[0]))
+            if reference is not None:
+                original=info['stretch'];ratio=float(np.median([(b-a)/max(d-c,1) for (a,b),(c,d) in zip(original,reference)]))
+                info['rendering_span_ratio']=ratio;info['original_stretch']=original
+                if ratio<policy['multiscale'].get('minimum_rendering_span_ratio',.25):info['stretch']=reference;info['rendering_adjusted']=True
             infos.append(info)
             save(root / 'scenes.json', infos)
             scene = FastScene(info, cache, prepared_inputs=args.prepared_inputs)
@@ -117,7 +129,7 @@ def main(argv=None):
             rect = [round((scene.width-side)/2), round((scene.height-side)/2), side, side]
             context_rect=rect
             scene.prepare_context(context_rect)
-            for fine_rect in window_grid(scene.width, scene.height, round(1008*.3/scene.gsd)):
+            for fine_rect in [[0,0,scene.width,scene.height]]:
                 scene.read(fine_rect)
             ready = time.perf_counter()
             return dict(info=info, scene=scene,
@@ -157,6 +169,7 @@ def main(argv=None):
                     state_jobs.append(state_pool.submit(state.add, path, result, meta))
                     geometry_jobs.append(geometry_pool.submit(observations, [path]))
                 else:
+                    if policy.get('multiscale',{}).get('context_competition'):state_jobs.append(state_pool.submit(state.add,path,result,meta))
                     context_jobs.append(geometry_pool.submit(context_regions, [path], scene, policy))
 
             engine.callbacks.append(arrived)
@@ -192,6 +205,8 @@ def main(argv=None):
             finish_stages['identities']=time.perf_counter()-mark;mark=time.perf_counter()
             core = decision, objects, events, ids, meta, prepared['rgb']
             stats = export(info, 'window', state, obs, contexts, scene, prepared_core=core,prepared_visuals=visuals,publisher=publisher)
+
+            save(root/'products/window'/info['id']/'decision_rules.json',{'weak_dense_pixels':int((decision['provenance']==5).sum()),'broad_protected_pixels':int((decision['provenance']==6).sum()),'rules':policy.get('multiscale',{})})
             exported = time.perf_counter()
             writer.finish()
             boundary_prefetch_seconds=prepared['boundary_future'].result() if 'boundary_future' in prepared else 0.

@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image
 from .common import ROOT,entries,sha,save
 from .engine import Inference
+from .multiscale import RULES
 from .storage import RESULTS,METADATA
 
 class FastInference(Inference):
@@ -13,7 +14,7 @@ class FastInference(Inference):
         self.callbacks=[];self.stats=[];self.speculating=False;self.activated=set();self.prepared=set()
     def run(self,rect,kind='fine',boxes=None,box_labels=None,reason=''):
         tick=time.perf_counter();rect=[int(round(a)) for a in rect]
-        spec={'rect':rect,'kind':kind,'boxes':boxes,'box_labels':box_labels,'dictionary_sha256':self.digests[kind]}
+        spec={'rect':rect,'kind':kind,'boxes':boxes,'box_labels':box_labels,'dictionary_sha256':self.digests[kind],'multiscale_policy':RULES}
         if kind=='context' and self.scene.context_digest:spec['context_sources_sha256']=self.scene.context_digest
         if kind=='fine' and self.scene.neighbor_reads:spec['source_boundary_reads']=True
         key=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:16];path=self.folder/key
@@ -22,14 +23,21 @@ class FastInference(Inference):
             if not self.speculating:self.activate(path,result,meta,reason)
             return path,result,meta
         path.mkdir(parents=True,exist_ok=True);rgb,valid=self.scene.read(rect);read_done=time.perf_counter()
-        self.vision,encode=self.model.encode(rgb)
-        es=entries(kind);result=self.model.predict(self.vision,valid,es,boxes,box_labels);result['entries']=es
+        vision_key=tuple(rect)
+        if self.vision_key==vision_key:encode=0.
+        else:self.vision,encode=self.model.encode(rgb);self.vision_key=vision_key
+        from .multiscale import route_entries,filter_result
+        es=route_entries(kind,rect[2]/1008*self.scene.gsd)
+        self.model.detection_threshold=min(e.get('detection_threshold',.5) for e in es)
+        result=self.model.predict(self.vision,valid,es,boxes,box_labels)
+        result=filter_result(result,es);result['entries']=es
         result['_cache_key']=str(path);RESULTS[str(path)]=result
         meta={**spec,'key':key,'reason':reason,'scene':self.scene.name,'encode_seconds':encode,'model_seconds':result['seconds'],
               'wall_seconds':time.perf_counter()-tick,'read_seconds':read_done-tick,'prompts':len(es),'instances':len(result['records']),
-              'gsd_m':rect[2]/1008*self.scene.gsd,'cache_reused':False,'encoding_cache_reused':False,
-              'semantic_storage':'float16 sigmoid, threshold 0, NaN invalid; lossless sam3_probability_residual_v1 encoding','detection_threshold':.5,'mask_threshold':.5,
+              'gsd_m':rect[2]/1008*self.scene.gsd,'cache_reused':False,'encoding_cache_reused':encode==0,
+              'semantic_storage':'float16 sigmoid, threshold 0, NaN invalid; lossless sam3_probability_residual_v1 encoding','detection_threshold':self.model.detection_threshold,'mask_threshold':.5,
               'imagery_source_manifest':self.scene.last_read_manifest}
+        meta.update(getattr(self,'next_meta',{}));meta['selected_entries']=es
         METADATA[str(path)]=meta
         Image.fromarray(rgb).save(path/'image.jpg',quality=90)
         if not self.speculating:self.activate(path,result,meta,reason)

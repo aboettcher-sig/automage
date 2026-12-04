@@ -1,57 +1,82 @@
-# Faster coarse-to-fine classification
+# Fast multiscale classification
 
-`automage classify-fast` packages the accelerated workflow used in the December
-3–4 application. It combines broad views with selected native-resolution views,
-keeps one SAM3 model loaded across tiles, and overlaps input, inference, object
-assembly and publication. The original `automage classify` command remains
-available for its full window grid and optional superpixels.
+`automage classify-fast` uses the reviewed R3 multiscale workflow. It runs
+physical-cover prompts at selected resolutions, adds at most two detailed
+views, and retains complete raster, object and vector outputs. Input staging,
+GPU inference, CPU assembly and verified server publication overlap across tiles.
 
 ## Run
 
-Use a local GPU environment with AutoMage installed. Sources are registered
-4000 × 4000, north-up projected GeoTIFFs, approximately 7–14 cm GSD. Names must
-begin with row and column, such as `031_48-rgbi-7cm.tif`; adjacent tiles belong
-in the same directory on the same grid. Bands 1–3 are RGB. Four-band sources
-are accepted; this SAM3 workflow uses their RGB bands. Source CRS units are
-converted to metres for scheduling, and outputs retain the original grid.
-
 ```bash
 automage classify-fast \
-  --input /mounted/imagery/031_48-rgbi-7cm.tif \
+  --input /mounted/imagery/034_62-rgbi-7cm.tif \
   --out /mounted/results/new_run \
   --local-work /tmp/automage-new_run
 ```
 
-Both output directories must be empty. Server locations must be mounted
-filesystem paths. To process several tiles, replace `--input` with
-`--manifest tiles.json`. The manifest contains:
+For several tiles, replace `--input` with `--manifest tiles.json`:
 
 ```json
 [
-  {"id": "tile_031_48", "source": "/mounted/imagery/031_48-rgbi-7cm.tif"},
-  {"id": "tile_031_49", "source": "/mounted/imagery/031_49-rgbi-7cm.tif"}
+  {"id": "tile_a", "source": "/mounted/imagery/034_62-rgbi-7cm.tif"},
+  {"id": "tile_b", "source": "/mounted/imagery/034_63-rgbi-7cm.tif"}
 ]
 ```
 
-Relative source paths resolve against the manifest's directory. IDs must be
-unique directory names. The Python interface runs the same worker:
+Sources are registered 4000 × 4000, north-up projected GeoTIFFs at approximately
+7–14 cm GSD. Filenames begin with row and column; adjacent tiles in the same
+directory supply context. Relative sources resolve against the manifest.
+Both output directories must be empty and must be separate. Network locations
+must be mounted filesystem paths. Use a native network mount for input reads
+where available. Outputs retain the source grid and CRS.
+
+The workflow uses RGB bands 1–3. Four-band sources are accepted, but NIR is not
+used. It requires the existing SAM3 weights; no model training is involved.
 
 ```python
 from automage import classify_fast
-
 summary = classify_fast(
-    manifest="tiles.json",
-    out="/mounted/results/new_run",
+    manifest="tiles.json", out="/mounted/results/new_run",
     local_work="/tmp/automage-new_run",
-    fine_dictionary="cover.json",
-    context_dictionary="places.json",
 )
 ```
 
-## Dictionaries and policy
+## Resolution, confidence and decision rules
 
-The included 38-prompt cover and 42-prompt context dictionaries reproduce the
-tested configuration. They are defaults, not required inputs:
+The default dictionary contains 46 unique physical-cover phrases and a separate
+42-phrase context dictionary. The default allocation is:
+
+| View | Physical-cover phrases | Purpose |
+|---|---:|---|
+| 1 m neighborhood view | 16 | Broad surfaces and large objects |
+| Complete source tile, about 27 or 54 cm | 37 | Whole-object context and medium features |
+| Up to two native/15 cm views | 32 per view | Resolve disagreement and finer features |
+
+The 1 m context and cover calls reuse the image encoding. Nearly uniform,
+decisive turf, ground-cover or water scenes can omit detailed views. Otherwise,
+uncertainty and disagreement between broad views select their locations.
+
+Instance detection defaults to 0.50, with 0.25 for turf, ground cover and water,
+and 0.70 for concrete and other impervious surfaces. Instance masks use 0.50.
+Semantic probabilities are retained at zero cutoff, independently of detections.
+The stored weights are FP32, with FP16 inference autocast and prompt batches
+of eight.
+
+Cover decisions retain one competing evidence vector from a selected view.
+Generic vegetation provides family evidence instead of automatically becoming
+lawn. Strong broad surface evidence can reject contradictory weak hardscape.
+Supported pools and vehicles receive limited precedence. The default context
+competition rule resolves other-impervious/artificial-turf competition only
+when both football-field context and artificial-turf evidence support it.
+Context does not assign irrigation status.
+
+Remaining valid pixels receive their strongest model-supported cover class.
+Provenance 5 identifies this weaker completion; complete coverage does not
+mean every label is correct. Provenance 6 records broad-surface protection,
+and 7 records context-supported class competition. Values 1–4 retain instance,
+dense separation, scale agreement and object consensus meanings.
+
+## Change the dictionary or policy
 
 ```bash
 automage classify-fast --manifest tiles.json \
@@ -60,149 +85,105 @@ automage classify-fast --manifest tiles.json \
   --out /mounted/results/custom_run --local-work /tmp/automage-custom_run
 ```
 
-Both dictionaries use the normal AutoMage `classes → types → prompts` format.
-Class IDs are one-based positions in the supplied dictionary; the number and
-order can change. Fine cover uses up to 255 class slots, with zero reserved
-for unresolved pixels. Fine entries explicitly marked `role: "context"` do
-not supply physical cover labels. Context is evaluated separately.
+The normal `classes → types → prompts` format remains authoritative for prompt
+identities and class assignments. Class count and order can change. Rules refer
+to class names rather than fixed IDs. Fine classes marked `role: "context"`
+do not provide physical-cover labels.
 
-The default policy is `automage/fast/presets/policy.json`. Its optional
-`class_roles` lists refer to **class names**, not numeric positions. They
-identify small-feature priorities, broad objects to revisit, classes whose
-disconnected masks represent separate objects, complex places, and context
-regions to divide at roads. `context_compatibility` names the cover classes
-allowed in particular context relationships. Adapt these lists when changing
-the classification scheme. Names absent from a dictionary contribute no rule;
-the general uncertainty and boundary scheduler still operates. Unlisted
-context prompts use spatial containment with any active cover class.
+`automage/fast/presets/policy.json` contains the default settings. Its
+`multiscale` section controls:
 
-The packaged runner uses `fusion: "coherent_view"` and `guided_views: 0`.
-Native-view budget, decision cutoffs and the named class rules remain policy
-settings; alternative experimental fusion/guidance methods are not included.
+- `terms`: ordered prompt lists for broad, medium and detail views. Supplied
+  dictionary terms absent from all three lists run at every scale. Missing
+  dictionary terms are ignored; a view with no selected terms uses the supplied
+  dictionary. This makes replacement dictionaries usable without a hidden pool.
+- `detection_threshold`, `class_thresholds`, `context_detection_threshold`:
+  default cover, class-name and contextual detection cutoffs.
+- `detail_budget`, `homogeneous_early_stop`, `challenge_coarse_conflicts`:
+  allocation of detailed views.
+- `family_prompts`, `stack_order`, `stack_confidence`, `context_competition`:
+  named cover-family, supported precedence and contextual competition rules.
+- `dense_completion`, `protect_broad`, `connected_water_identity`:
+  completion, broad-surface protection and connected water-body IDs.
+- `rendering_reference`, `rendering_source_families`,
+  `minimum_rendering_span_ratio`: the tested correction for tiles with an
+  exceptionally narrow RGB range. Unknown imagery families keep normal rendering.
 
-Every run saves the exact dictionaries, policy, source identities, rendering,
-view selections, runtime settings and code hashes.
+The `class_roles` and `context_compatibility` sections also use class names.
+When adopting a different class scheme, edit these lists to express its meanings.
+Rules referring to absent classes contribute no class-specific override.
+Every run saves its exact dictionaries, policy, source records and code hashes.
 
-## Classification sequence
+## Products and identities
 
-1. Read the tile and neighboring imagery through a local source cache. Render
-   all views with the central tile's RGB stretch.
-2. Evaluate the context dictionary at 1 m and the cover dictionary at 30 cm.
-   On the tested source grids this means one context view and one or four
-   initial cover views.
-3. Select up to eight native views from unresolved cover, competing labels,
-   boundaries and small-feature priorities. The policy includes two boundary
-   looks and two checks inside apparently settled areas. All cover prompts
-   compete within each selected view.
-4. Combine the evidence on the native grid. Preserve each view's competing
-   class vector when choosing between views. Accepted broad objects can change
-   class when separated native observations corroborate a replacement.
-5. Reconcile overlapping detections, build object IDs, and export the raster,
-   vector, context and relationship products. Verify copied files with SHA-256
-   before marking the tile complete and deleting its local working data.
-
-The default inference uses prompt batches of eight, FP32 model weights and
-FP16 autocast. Instance detection and mask cutoffs are 0.5. Full semantic-head
-probabilities are retained at threshold zero in float16, without gating them
-by instance detection. The subsequent cover decision has its own evidence
-and margin rules in the policy. Context influences scheduling and grouping;
-it does not assign cover or irrigation status.
-
-Objects here are reconciled detections and supported semantic regions, rather
-than the optional SLIC superpixels from the ordinary command. IDs are coherent
-across views within a source tile; separate source tiles still have separate
-ID namespaces. Unresolved areas remain marked in the output.
-
-## Where the speed comes from
-
-- Reuse image tensors, text embeddings, static coordinates, and image-only
-  attention across prompt batches. Keep the model and autocast session alive.
-- Pack accepted masks on the GPU and avoid unused postprocessing conversions.
-- Keep evidence in memory and reduce per-view class scores to compact exact
-  summaries, preserving float16 rounding and tie order.
-- Crop geometry work to occupied bounds, reuse identical clipping operations,
-  and parallelize the existing object assignment across cover classes.
-- Compress complete probability arrays with a lossless residual codec. The
-  reader restores the original float16 bits and verifies their checksum.
-- Overlap bounded input, CPU, archive and publication work across tiles. A
-  transfer gate prevents competing server reads and writes on the same link.
-
-The source cache targets 8 GiB; actively used files can temporarily exceed the
-target. Worker counts and cache size are command options. Completed tile data
-are removed locally after verification; the source cache is removed when the
-batch finishes. Small timing manifests remain. `--keep-local` retains working
-data, and a failure retains unfinished data. Create `STOP_AFTER_TILE` in the
-local working directory to stop after the current tile.
-
-`--sequential` finishes delivery before starting the next tile. Optional
-`--prepared-inputs /mounted/prior_context/data` reuses existing exact context
-imagery after checking source identities, rendering and dimensions. It reuses
-no predictions. Its preparation cost belongs in first-use timing. The command
-does not change the machine's power profile.
-
-## Outputs
-
-Each tile is in `products/window/ID/`:
+Each `products/window/ID/` directory contains:
 
 | Product | Content |
 |---|---|
-| `classes.tif` | Cover class IDs on the native source grid |
-| `classes.tif.aux.xml` | GDAL/QGIS class names, colors and pixel counts; keep beside the TIFF |
-| `objects.tif` | Reconciled object IDs; unresolved pixels remain zero |
-| `decision_score.tif` | Retained evidence strength |
-| `unresolved.tif`, `provenance.tif` | Unassigned cover and the rule supporting each assignment |
-| `classification.gpkg` | Objects, observed features, context and relationship tables |
-| JSON records and previews | Identity events, relationships, coverage and image overlays |
+| `classes.tif` and `.aux.xml` | Native-grid cover IDs, class names, colors and counts |
+| `objects.tif` | Reconciled object/region IDs |
+| `classification.gpkg` | Objects, observed features, context and relationships |
+| `decision_score.tif` | Decision evidence, including configured priority; not calibrated accuracy |
+| `provenance.tif`, `unresolved.tif` | Assignment rule and any unresolved valid pixels |
+| JSON records and previews | Identity events, relationships, rules and RGB/class overlays |
 
-`raw/ID/VIEW/` preserves `scores.npz`, packed masks, exact prompt identities,
-detection records, view geometry and the rendered image. Read probabilities:
+Keep the `.aux.xml` beside `classes.tif` for its QGIS legend. Non-overlapping
+masks are polygonized together without changing their geometry. Entirely
+outside fine detections are skipped before vectorization; intersecting masks
+remain whole. Connected water cover gets coherent scene-local IDs. All other
+classes retain the existing reconciliation. Separate source tiles still have
+separate ID namespaces.
+
+`raw/ID/VIEW/` retains every semantic probability band, exact prompt identities,
+accepted detections, packed masks and rendered view. The lossless archive
+restores the original float16 values:
 
 ```python
 from automage.fast.probability_codec import read
 probabilities = read("/mounted/results/run/raw/ID/VIEW/scores.npz")
 ```
 
-Or export a conventional multiband GeoTIFF, with one named band per prompt:
+Export a conventional multiband probability GeoTIFF with:
 
 ```bash
 python -m automage.fast.export_probabilities \
   /mounted/results/run/raw/ID/VIEW /local/probabilities.tif
 ```
 
-`complete.json` appears in a published tile only after its scientific products
-have been verified. Per-tile timing and checksums are in `runs/ID/`.
-`application_complete.json` summarizes the batch; `runtime.json` records the
-environment and configuration. View metadata can retain original staging
-paths; the package resolves these relative to the published run after cleanup.
+## Staging, stopping and timing
 
-## Measured performance
+Source imagery and products are staged locally. Publication is checked with
+SHA-256 before the tile's completion marker appears and its local files are
+removed. `--keep-local` retains working data; failures retain unfinished work.
+The source cache targets 8 GiB and is removed after a completed batch. Actively
+used files can temporarily exceed the target. No extra environment is created.
 
-On the AMD Radeon 8060S workstation, the four-tile raw-imagery application took
-249.49 seconds through verified scientific-product delivery: **62.37 seconds
-per tile** as a batch average. The first delivery took 122.72 seconds; subsequent
-deliveries averaged 42.24 seconds apart. Individual input-to-delivery latencies
-were 75.21–122.45 seconds. These figures include context reads, inference,
-object and vector exports, archival and server verification.
+Create `STOP_AFTER_TILE` in `--local-work` to stop after the current tile.
+`--sequential` finishes delivery before starting another tile. Optional
+`--prepared-inputs /mounted/previous/data` reuses verified context imagery,
+never predictions; its earlier preparation belongs in first-use timing.
 
-A separate 12-tile test with context imagery already prepared averaged 56.26
-seconds per tile. That number excludes its prior context preparation. These
-measurements establish approximately one-minute batch throughput on this
-hardware and storage connection, not a guarantee of sub-minute isolated runs.
+`runs/ID/pipeline_timing.json`, `timings.json`, and
+`application_complete.json` separate input preparation, inference, outputs,
+publication, individual delivery latency and batch throughput. Their overlapping
+stages should not be added together. `runtime.json` records package source,
+precision, GPU and source settings. Published paths remain resolvable after
+local cleanup.
 
-The four-tile run used two approximately 7 cm and two approximately 14 cm tiles,
-with 10 and 13 model views respectively. Changing dictionaries, imagery,
-policy, GPU or storage changes the workload. Coverage in those four examples
-was 43.4–94.8%; the reservoir scene retained substantial unresolved water.
-This integration preserves the existing classification method and its outputs.
+## Measured R3 result
 
-Implementation provenance is recorded in
-[`fast-classification-origin.json`](fast-classification-origin.json). Package
-integration checks are recorded in `fast-classification-validation.json`.
+The reviewed experiment completed 16 tiles in **13.15 minutes**, or **49.3 seconds
+per tile** for the complete batch. Prediction through local outputs took
+**21.3–45.0 seconds**; all 16 were below one minute. Individual input-to-verified-
+server delivery had a median of **99.5 seconds**. OS/server caches were not
+controlled. These are measurements on the AMD Radeon 8060S workstation.
 
-Integration verification reran one of the four application tiles from raw
-imagery through the package command. All five output rasters, the ten views'
-semantic probability bits and accepted masks, vector attributes/geometries,
-and identity/relationship records matched the earlier run. The isolated run
-took 98.64 seconds, including 52.94 seconds preparing source/context imagery.
-The package tests also exercise replacement dictionaries with different class
-counts and IDs, metadata, probability decoding and publication/cleanup.
+On six reserved tiles, R3 got **69/90 fixed reference points correct**, versus
+49/90 for the older packaged baseline. It corrected 21 errors and introduced
+one. Assigned valid area was 100%; 18.0% used weaker completion evidence. Water,
+large roofs and synthetic-field coherence improved. Canopy spreading, narrow
+concrete and some rough-grass/turf confusion remain. These targeted references
+are diagnostic results, not district-wide accuracy estimates.
+
+Implementation provenance and package verification are recorded in
+`fast-classification-origin.json` and `fast-classification-validation.json`.

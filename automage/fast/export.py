@@ -8,7 +8,10 @@ import rasterio
 from PIL import Image
 from .common import ROOT,Scene,PALETTE,save,sha,resolve
 from .engine import State,load_result
-from .objects import observations,reconcile,identities,export_vectors,context_regions
+from .objects import reconcile,export_vectors,context_regions
+from .geometry import observations
+from .identities import identities
+from .multiscale import SummaryState
 
 def raster(path,a,scene,description):
     with rasterio.open(path,'w',driver='GTiff',width=scene.width,height=scene.height,count=1,dtype=a.dtype,crs=scene.ds.crs,
@@ -27,11 +30,11 @@ def write_class_products(out,d,scene,rgb,cache_spec,publisher=None):
     if publisher:
         publisher.submit(out/'classes.tif')
         publisher.submit(out/'classes.tif.aux.xml')
-    raster(out/'decision_score.tif',score,scene,'Retained SAM3 evidence strength; not calibrated accuracy')
+    raster(out/'decision_score.tif',score,scene,'Decision evidence including any configured class priority; not calibrated accuracy')
     if publisher:publisher.submit(out/'decision_score.tif')
     raster(out/'unresolved.tif',d['unresolved'].astype('uint8'),scene,'1 valid pixel without accepted cover evidence')
     if publisher:publisher.submit(out/'unresolved.tif')
-    raster(out/'provenance.tif',d['provenance'],scene,'0 unresolved; 1 instance; 2 separated dense evidence; 3 scale agreement; 4 object consensus from separated native probes')
+    raster(out/'provenance.tif',d['provenance'],scene,'0 no data/unresolved; 1 instance; 2 dense separation; 3 scale agreement; 4 object consensus; 5 weak dense maximum; 6 broad-surface protection; 7 context-supported class competition')
     if publisher:publisher.submit(out/'provenance.tif')
     save(out/'raster_spec.json',cache_spec)
     Image.fromarray(PALETTE[classes]).resize((1200,1200),Image.Resampling.NEAREST).save(out/'classes.png')
@@ -69,7 +72,7 @@ def export(info,method,prepared_state=None,prepared_observations=None,prepared_c
     else:
         state=prepared_state
         if state is None:
-            state=State(scene,policy,size=scene.width)
+            state=SummaryState(scene,policy,size=scene.width)
             for p in paths:
                 path=resolve(p);meta=json.loads((path/'complete.json').read_text());state.add(path,load_result(path),meta)
         if method=='native':
@@ -86,9 +89,9 @@ def export(info,method,prepared_state=None,prepared_observations=None,prepared_c
     if prepared_visuals is not None:prepared_visuals.result()
     else:
         raster(out/'classes.tif',classes,scene,'Cover class')
-        raster(out/'decision_score.tif',score,scene,'Retained SAM3 evidence strength; not calibrated accuracy')
+        raster(out/'decision_score.tif',score,scene,'Decision evidence including any configured class priority; not calibrated accuracy')
         raster(out/'unresolved.tif',d['unresolved'].astype('uint8'),scene,'1 valid pixel without accepted cover evidence')
-        raster(out/'provenance.tif',d['provenance'],scene,'0 unresolved; 1 instance; 2 separated dense evidence; 3 scale agreement; 4 object consensus from separated native probes')
+        raster(out/'provenance.tif',d['provenance'],scene,'0 no data/unresolved; 1 instance; 2 dense separation; 3 scale agreement; 4 object consensus; 5 weak dense maximum; 6 broad-surface protection; 7 context-supported class competition')
         save(out/'raster_spec.json',cache_spec)
     if prepared_core is None:gc.collect()
     stages['class_rasters']=time.perf_counter()-mark;mark=time.perf_counter()
@@ -124,8 +127,9 @@ def export(info,method,prepared_state=None,prepared_observations=None,prepared_c
            'cover_inference_seconds':sum(c['encode_seconds']+c['model_seconds'] for c in calls),
            'view_loop_save_seconds':sum(c['wall_seconds'] for c in calls),'cover_prompt_evaluations':sum(c['prompts'] for c in calls),
            'native_prompt_evaluations':sum(c['prompts'] for c in calls if c['gsd_m']<scene.gsd*1.1),
-           'provenance_pixels':{str(k):int(np.count_nonzero(d['provenance'][scene.valid]==k)) for k in range(5)},
+           'provenance_pixels':{str(k):int(np.count_nonzero(d['provenance'][scene.valid]==k)) for k in range(8)},
            'class_pixels':{str(k):int(np.count_nonzero(classes[scene.valid]==k)) for k in np.unique(classes[scene.valid])},
            **vector_summary,'identity_scope':'reconciled across all views of this scene; cross-scene registry pending',
            'checks':{'class_id_consistent':True,'raster_vector_area_equal':True,'all_on_native_grid':True},'views':paths,'context':context}
+    stats['weak_dense_pixels']=int((d['provenance']==5).sum());stats['broad_protected_pixels']=int((d['provenance']==6).sum())
     save(out/'complete.json',stats);print(json.dumps({k:stats[k] for k in ['scene','method','coverage','export_seconds','objects']}),flush=True);scene.close();return stats

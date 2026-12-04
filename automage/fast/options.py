@@ -66,6 +66,15 @@ def validate(args):
     for key in ('dense_score', 'dense_margin', 'agreement_score'):
         if not 0 <= policy[key] <= 1:
             raise ValueError(f'{key} must be between zero and one')
+    rules = policy.get('multiscale', {})
+    for key, value in [('detection_threshold', rules.get('detection_threshold', .5)),
+                       ('context_detection_threshold', rules.get('context_detection_threshold', .5)),
+                       *rules.get('class_thresholds', {}).items()]:
+        if not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value < 1:
+            raise ValueError(f'Detection confidence for {key} must be in [0, 1)')
+    budget = rules.get('detail_budget', policy['native_budget'])
+    if not isinstance(budget, int) or budget < 0:
+        raise ValueError('multiscale detail_budget must be a nonnegative integer')
     root, destination = Path(args.output).resolve(), Path(args.publish).resolve()
     if root == destination or root in destination.parents or destination in root.parents:
         raise ValueError('Local staging and publication must be separate directories')

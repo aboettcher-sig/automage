@@ -14,7 +14,7 @@ def shared_pixels(head, backbone_features, encoder_hidden_states):
 
 class CombinedSam(Sam3):
     def __init__(self, cfg, shared=True, gpu_codec=False, reuse_image_attention=False, pack_masks_on_device=False, lean_postprocess=False):
-        super().__init__(cfg); self.shared=shared; self.text_cache={};self.bulk=True;self.static_coords=True;self.coordinate_cache={};self.spatial_cache={}
+        super().__init__(cfg); self.detection_threshold=cfg.threshold; self.shared=shared; self.text_cache={};self.bulk=True;self.static_coords=True;self.coordinate_cache={};self.spatial_cache={}
         self.gpu_codec=gpu_codec;self.lean_postprocess=lean_postprocess
         self.pack_masks_on_device=pack_masks_on_device
         self.bit_counts=np.asarray([i.bit_count() for i in range(256)],dtype='uint8')
@@ -80,7 +80,7 @@ class CombinedSam(Sam3):
                     # constructing unused boxes, long masks and binary semantic maps.
                     dense=torch.nn.functional.interpolate(output.semantic_seg.sigmoid(),size=(1008,1008),mode='bilinear',align_corners=False)[:,0].to(torch.float16)
                     scores=output.pred_logits.sigmoid()*output.presence_logits.sigmoid()
-                    selected_indices=torch.nonzero(scores>.5,as_tuple=False)
+                    selected_indices=torch.nonzero(scores>self.detection_threshold,as_tuple=False)
                     groups=selected_indices[:,0].cpu().numpy()
                     chosen=scores[selected_indices[:,0],selected_indices[:,1]]
                     raw_masks=output.pred_masks[selected_indices[:,0],selected_indices[:,1]].sigmoid()
@@ -92,7 +92,7 @@ class CombinedSam(Sam3):
                     sem=None
                 else:
                     sem=self.processor.image_processor.post_process_semantic_segmentation(output,target_sizes=[(1008,1008)]*n,threshold=0.,return_segmentation_scores=True)
-                    inst=self.processor.post_process_instance_segmentation(output,threshold=.5,mask_threshold=.5,target_sizes=[(1008,1008)]*n)
+                    inst=self.processor.post_process_instance_segmentation(output,threshold=self.detection_threshold,mask_threshold=.5,target_sizes=[(1008,1008)]*n)
                 if boxes:guidance.append({'input_boxes':inputs['input_boxes'].float().cpu().tolist(),'labels':inputs['input_boxes_labels'].cpu().tolist(),'bands':[e['band'] for e in selected]})
                 if self.bulk:
                     if not self.lean_postprocess:dense=torch.stack([s.segmentation_scores[0] for s in sem]).to(torch.float16)

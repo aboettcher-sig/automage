@@ -1,246 +1,292 @@
 {
+  "package_version": "0.3.0",
   "tests": {
-    "command": "python -m pytest -q --disable-warnings",
-    "passed": 43
+    "command": "python -m pytest -q",
+    "passed": 49,
+    "seconds": 12.99
   },
   "integration": {
-    "scene": "bouldercentral7_031_48-rgbi-7cm",
-    "reference": "/home/lime/public/CWCB/pilots/westminster/classification/coarse_to_fine_20261203/application",
-    "candidate": "/home/lime/public/CWCB/pilots/westminster/classification/coarse_to_fine_20261203/performance/implementation/package_verification",
-    "rasters": {
-      "classes": {
-        "different_pixels": 0,
-        "same_grid": true,
-        "same_mask": true
-      },
-      "objects": {
-        "different_pixels": 0,
-        "same_grid": true,
-        "same_mask": true
-      },
-      "decision_score": {
-        "different_pixels": 0,
-        "same_grid": true,
-        "same_mask": true
-      },
-      "unresolved": {
-        "different_pixels": 0,
-        "same_grid": true,
-        "same_mask": true
-      },
-      "provenance": {
-        "different_pixels": 0,
-        "same_grid": true,
-        "same_mask": true
-      }
-    },
-    "views": [
+    "scenes": [
       {
-        "key": "f9a917b0c2809ed7",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "2cdac21c59f1be2d",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "b533ee03c0fa3df8",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "01e0469feedd0f53",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "0e2f15f8f4f38de7",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "2b0bb8dcff612714",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "2edb9ec9e48d21e8",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "e55bbfaf5fd37e42",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
-      },
-      {
-        "key": "5f3a04f82ac9c915",
-        "kind": "views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          38,
-          1008,
-          1008
-        ]
+        "scene": "bouldercentral7_034_62-rgbi-7cm",
+        "rasters": {
+          "classes": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          },
+          "decision_score": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          },
+          "unresolved": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          },
+          "provenance": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          }
+        },
+        "views": [
+          {
+            "kind": "context",
+            "rect": [
+              -5419,
+              -5419,
+              14838,
+              14838
+            ],
+            "prompts": 42,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              -5419,
+              -5419,
+              14838,
+              14838
+            ],
+            "prompts": 16,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              0,
+              0,
+              4000,
+              4000
+            ],
+            "prompts": 37,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              0,
+              0,
+              2226,
+              2226
+            ],
+            "prompts": 32,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              1679,
+              0,
+              2226,
+              2226
+            ],
+            "prompts": 32,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          }
+        ],
+        "objects": {
+          "identical_numeric_ids": true,
+          "identical_partitions": true,
+          "objects": 2681
+        },
+        "vector_rows": {
+          "objects": {
+            "reference": 2681,
+            "package": 2681
+          },
+          "observed_features": {
+            "reference": 708,
+            "package": 708
+          },
+          "context": {
+            "reference": 229,
+            "package": 229
+          },
+          "relationships": {
+            "reference": 11542,
+            "package": 11542
+          },
+          "cover_groups": {
+            "reference": 52,
+            "package": 52
+          },
+          "context_groups": {
+            "reference": 17,
+            "package": 17
+          }
+        },
+        "raster_vector_checks": {
+          "class_id_consistent": true,
+          "raster_vector_area_equal": true,
+          "all_on_native_grid": true
+        }
       },
       {
-        "key": "1d05882ec3d44eb1",
-        "kind": "context_views",
-        "exact_semantic_bits": true,
-        "exact_masks_and_records": true,
-        "shape": [
-          42,
-          1008,
-          1008
-        ]
+        "scene": "goldencentral14_024_152",
+        "rasters": {
+          "classes": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          },
+          "decision_score": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          },
+          "unresolved": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          },
+          "provenance": {
+            "equal": true,
+            "same_grid": true,
+            "same_valid_mask": true,
+            "different_pixels": 0
+          }
+        },
+        "views": [
+          {
+            "kind": "context",
+            "rect": [
+              -1739,
+              -1739,
+              7478,
+              7478
+            ],
+            "prompts": 42,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              -1739,
+              -1739,
+              7478,
+              7478
+            ],
+            "prompts": 16,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              0,
+              0,
+              4000,
+              4000
+            ],
+            "prompts": 37,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              2187,
+              1027,
+              1122,
+              1122
+            ],
+            "prompts": 32,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          },
+          {
+            "kind": "fine",
+            "rect": [
+              2878,
+              2203,
+              1122,
+              1122
+            ],
+            "prompts": 32,
+            "semantic_bits_equal": true,
+            "masks_and_detection_values_equal": true
+          }
+        ],
+        "objects": {
+          "identical_numeric_ids": true,
+          "identical_partitions": true,
+          "objects": 1620
+        },
+        "vector_rows": {
+          "objects": {
+            "reference": 1620,
+            "package": 1620
+          },
+          "observed_features": {
+            "reference": 663,
+            "package": 663
+          },
+          "context": {
+            "reference": 325,
+            "package": 325
+          },
+          "relationships": {
+            "reference": 7856,
+            "package": 7856
+          },
+          "cover_groups": {
+            "reference": 112,
+            "package": 112
+          },
+          "context_groups": {
+            "reference": 12,
+            "package": 12
+          }
+        },
+        "raster_vector_checks": {
+          "class_id_consistent": true,
+          "raster_vector_area_equal": true,
+          "all_on_native_grid": true
+        }
       }
     ],
-    "vectors": {
-      "objects": {
-        "rows": 2941,
-        "attributes_identical": true,
-        "geometries_equal": true
-      },
-      "observed_features": {
-        "rows": 828,
-        "attributes_identical": true,
-        "geometries_equal": true
-      },
-      "context": {
-        "rows": 499,
-        "attributes_identical": true,
-        "geometries_equal": true
-      }
-    },
-    "relationships": {
-      "relationships": {
-        "rows": 20824,
-        "equal": true
-      },
-      "cover_groups": {
-        "rows": 46,
-        "equal": true
-      },
-      "context_groups": {
-        "rows": 12,
-        "equal": true
-      }
-    },
-    "all_equal": true,
-    "candidate_timing": {
-      "state": "complete",
-      "requested_tiles": 1,
-      "completed_tiles": 1,
-      "model_startup_seconds": 1.6853652889985824,
-      "elapsed_seconds": 98.64096592200076,
-      "complete_batch_seconds_per_tile": 98.64096592200076,
-      "cold_first_tile_seconds": 98.59490855000331,
-      "completion_interval_seconds_per_tile": null,
-      "all_tile_latencies_under_60_seconds": false,
-      "batch_average_under_60_seconds": false,
-      "tiles": [
-        {
-          "scene": "bouldercentral7_031_48-rgbi-7cm",
-          "input_queued_seconds": 0.1617201400003978,
-          "input_started_seconds": 0.1621683010016568,
-          "input_ready_seconds": 53.100598778997664,
-          "model_started_seconds": 53.100704978001886,
-          "model_finished_seconds": 89.62234866300423,
-          "input_preparation_seconds": 52.93843047799601,
-          "queue_seconds": 0.00010619900422170758,
-          "inference_scheduling_seconds": 36.521643685002346,
-          "output_seconds": 8.027789437001047,
-          "output_stages": {
-            "state_wait": 0.17660338499990758,
-            "geometry_wait": 0.0013161199967726134,
-            "decision": 1.0286030340066645,
-            "reconcile": 1.069676494000305,
-            "identities": 3.70290413100156
-          },
-          "rgb_preparation_seconds": 1.0229885630033095,
-          "encoding_prediction_seconds": 30.584070216980763,
-          "actual_views": 10,
-          "prepared_context_reused": false,
-          "boundary_prefetch_seconds": 0.0,
-          "views": 10,
-          "coverage": 0.8888854375,
-          "objects": 2941,
-          "complete": true,
-          "verified_server_seconds": 98.59490855000331,
-          "seconds_to_verified_server": 98.43274024900165,
-          "publication_tail_seconds": 0.9442557540023699,
-          "under_60_seconds": false,
-          "cleanup": {
-            "removed_files": 76,
-            "removed_logical_bytes": 224671036
-          },
-          "cleanup_seconds": 0.01009745900228154
-        }
-      ]
-    }
+    "all_passed": true,
+    "checked_utc": "2026-12-04T22:54:13.206929+00:00",
+    "unit_tests_passed": 49,
+    "prepared_context_reused": true,
+    "timing_claim": "integration check only; original 16-tile R3 benchmark retained"
   },
-  "post_inference_change": {
-    "description": "Disable GDAL automatic spatial indexes in fast exports; build the existing checked indexes once",
-    "validation": "test_vector_export_builds_its_indexes_once plus existing feature workflow tests"
-  },
+  "reference": "CWCB/pilots/westminster/classification/fast_multiscale_20261204/trials/r3",
+  "candidate": "CWCB/pilots/westminster/classification/fast_multiscale_20261204/package_integration/run",
+  "scope": "Class, decision, provenance and unresolved rasters match exactly; object IDs and partitions match exactly; every raw semantic float16 band, packed mask and detection value matches. Vector layer row counts and raster/vector consistency checks pass.",
   "runtime": {
     "torch": "2.13.0+rocm10.0.0",
     "transformers": "5.13.1",
     "gpu": "AMD Radeon 8060S Graphics"
   },
-  "cleanup": {
-    "local_tiffs_and_probability_archives_remaining": 0,
-    "source_cache_removed": true
+  "changes_after_inference": [
+    "Expose the unchanged 0.5 context detection cutoff as a policy option; validate confidence ranges and detail budget before staging. Covered by unit tests."
+  ],
+  "benchmark": {
+    "source": "Original R3 16-tile study",
+    "batch_seconds_per_tile": 49.307,
+    "prediction_through_local_outputs_seconds": [
+      21.335,
+      45.041
+    ],
+    "individual_server_delivery_median_seconds": 99.453,
+    "integration_run_is_new_speed_benchmark": false
   }
 }

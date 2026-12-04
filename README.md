@@ -41,10 +41,10 @@ Omit `--objects` to generate features only. Add `--dictionary classes.json` to u
 
 ### Faster coarse-to-fine classification
 
-`classify-fast` uses coarse cover and context views to select native-resolution
-looks, then exports cover rasters, reconciled objects, GeoPackages and the full
-per-prompt semantic probabilities. It stages imagery locally and verifies
-publication before removing local data.
+`classify-fast` uses the reviewed R3 workflow: resolution-specific prompts,
+class-specific confidence and up to two adaptive native/15 cm views. It exports
+complete cover/ID rasters, GeoPackages and all per-prompt semantic probabilities.
+It stages imagery locally and verifies publication before removing local data.
 
 ```bash
 automage classify-fast --input /mounted/imagery/031_48-rgbi-7cm.tif \

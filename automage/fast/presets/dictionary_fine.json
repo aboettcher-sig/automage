@@ -10,31 +10,52 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.000",
+          "id": "pool.0033",
+          "name": "building",
+          "prompts": [
+            "building"
+          ]
+        },
+        {
+          "id": "pool.0001",
           "name": "house",
           "prompts": [
             "house"
           ]
         },
         {
-          "id": "combined.002",
+          "id": "pool.0034",
+          "name": "building roof",
+          "prompts": [
+            "building roof"
+          ]
+        },
+        {
+          "id": "pool.0003",
           "name": "playground equipment",
           "prompts": [
             "playground equipment"
           ]
         },
         {
-          "id": "combined.030",
+          "id": "pool.0031",
           "name": "deck",
           "prompts": [
             "deck"
           ]
         },
         {
-          "id": "combined.031",
+          "id": "pool.0032",
           "name": "shed",
           "prompts": [
             "shed"
+          ]
+        },
+        {
+          "id": "pool.0002",
+          "name": "roof",
+          "prompts": [
+            "roof"
           ]
         }
       ],
@@ -48,24 +69,24 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.035",
-          "name": "asphalt pavement",
+          "id": "pool.0009",
+          "name": "asphalt road",
           "prompts": [
-            "asphalt pavement"
+            "asphalt road"
           ]
         },
         {
-          "id": "combined.036",
+          "id": "pool.0037",
           "name": "asphalt parking lot",
           "prompts": [
             "asphalt parking lot"
           ]
         },
         {
-          "id": "combined.038",
-          "name": "gravel access road",
+          "id": "pool.0035",
+          "name": "gravel road",
           "prompts": [
-            "gravel access road"
+            "gravel road"
           ]
         }
       ],
@@ -79,38 +100,31 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.003",
+          "id": "pool.0004",
           "name": "sidewalk",
           "prompts": [
             "sidewalk"
           ]
         },
         {
-          "id": "combined.006",
+          "id": "pool.0007",
           "name": "concrete path",
           "prompts": [
             "concrete path"
           ]
         },
         {
-          "id": "combined.007",
-          "name": "concrete slab",
-          "prompts": [
-            "concrete slab"
-          ]
-        },
-        {
-          "id": "combined.039",
+          "id": "pool.0040",
           "name": "brick paving",
           "prompts": [
             "brick paving"
           ]
         },
         {
-          "id": "combined.042",
-          "name": "concrete surface",
+          "id": "pool.0042",
+          "name": "concrete pavement",
           "prompts": [
-            "concrete surface"
+            "concrete pavement"
           ]
         }
       ],
@@ -124,35 +138,35 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.047",
-          "name": "fence",
-          "prompts": [
-            "fence"
-          ]
-        },
-        {
-          "id": "combined.048",
-          "name": "retaining wall",
-          "prompts": [
-            "retaining wall"
-          ]
-        },
-        {
-          "id": "combined.049",
+          "id": "pool.0050",
           "name": "tennis court",
           "prompts": [
             "tennis court"
           ]
         },
         {
-          "id": "combined.050",
+          "id": "pool.0048",
+          "name": "fence",
+          "prompts": [
+            "fence"
+          ]
+        },
+        {
+          "id": "pool.0049",
+          "name": "retaining wall",
+          "prompts": [
+            "retaining wall"
+          ]
+        },
+        {
+          "id": "pool.0051",
           "name": "pool cover",
           "prompts": [
             "pool cover"
           ]
         },
         {
-          "id": "combined.051",
+          "id": "pool.0052",
           "name": "patio furniture",
           "prompts": [
             "patio furniture"
@@ -169,10 +183,17 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.052",
+          "id": "pool.0053",
           "name": "artificial turf",
           "prompts": [
             "artificial turf"
+          ]
+        },
+        {
+          "id": "pool.0086",
+          "name": "synthetic grass",
+          "prompts": [
+            "synthetic grass"
           ]
         }
       ],
@@ -186,21 +207,21 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.009",
+          "id": "pool.0010",
           "name": "swimming pool",
           "prompts": [
             "swimming pool"
           ]
         },
         {
-          "id": "combined.053",
+          "id": "pool.0054",
           "name": "hot tub",
           "prompts": [
             "hot tub"
           ]
         },
         {
-          "id": "combined.054",
+          "id": "pool.0055",
           "name": "fountain",
           "prompts": [
             "fountain"
@@ -217,17 +238,31 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.010",
+          "id": "pool.0011",
           "name": "lawn",
           "prompts": [
             "lawn"
           ]
         },
         {
-          "id": "combined.013",
+          "id": "pool.0014",
           "name": "mowed grass",
           "prompts": [
             "mowed grass"
+          ]
+        },
+        {
+          "id": "pool.0015",
+          "name": "vegetated ground",
+          "prompts": [
+            "vegetated ground"
+          ]
+        },
+        {
+          "id": "pool.0093",
+          "name": "park lawn",
+          "prompts": [
+            "park lawn"
           ]
         }
       ],
@@ -241,14 +276,21 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.019",
+          "id": "pool.0020",
           "name": "foliage",
           "prompts": [
             "foliage"
           ]
         },
         {
-          "id": "combined.056",
+          "id": "pool.0080",
+          "name": "tree",
+          "prompts": [
+            "tree"
+          ]
+        },
+        {
+          "id": "pool.0057",
           "name": "shrub",
           "prompts": [
             "shrub"
@@ -265,42 +307,49 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.057",
-          "name": "landscaping mulch",
-          "prompts": [
-            "landscaping mulch"
-          ]
-        },
-        {
-          "id": "combined.058",
-          "name": "landscaping rock",
-          "prompts": [
-            "landscaping rock"
-          ]
-        },
-        {
-          "id": "combined.060",
-          "name": "dry grass",
-          "prompts": [
-            "dry grass"
-          ]
-        },
-        {
-          "id": "combined.062",
+          "id": "pool.0063",
           "name": "grassland",
           "prompts": [
             "grassland"
           ]
         },
         {
-          "id": "combined.064",
-          "name": "pebbles",
+          "id": "pool.0098",
+          "name": "natural grassland",
           "prompts": [
-            "pebbles"
+            "natural grassland"
           ]
         },
         {
-          "id": "combined.084",
+          "id": "pool.0099",
+          "name": "weedy vacant lot",
+          "prompts": [
+            "weedy vacant lot"
+          ]
+        },
+        {
+          "id": "pool.0058",
+          "name": "landscaping mulch",
+          "prompts": [
+            "landscaping mulch"
+          ]
+        },
+        {
+          "id": "pool.0059",
+          "name": "landscaping rock",
+          "prompts": [
+            "landscaping rock"
+          ]
+        },
+        {
+          "id": "pool.0061",
+          "name": "dry grass",
+          "prompts": [
+            "dry grass"
+          ]
+        },
+        {
+          "id": "pool.0085",
           "name": "grass clump",
           "prompts": [
             "grass clump"
@@ -317,7 +366,14 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.070",
+          "id": "pool.0070",
+          "name": "bare ground",
+          "prompts": [
+            "bare ground"
+          ]
+        },
+        {
+          "id": "pool.0071",
           "name": "dirt",
           "prompts": [
             "dirt"
@@ -334,24 +390,17 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.025",
+          "id": "pool.0026",
           "name": "car",
           "prompts": [
             "car"
           ]
         },
         {
-          "id": "combined.026",
+          "id": "pool.0027",
           "name": "truck",
           "prompts": [
             "truck"
-          ]
-        },
-        {
-          "id": "combined.072",
-          "name": "tractor",
-          "prompts": [
-            "tractor"
           ]
         }
       ],
@@ -365,7 +414,7 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.073",
+          "id": "pool.0074",
           "name": "trampoline",
           "prompts": [
             "trampoline"
@@ -400,17 +449,24 @@
       "role": "cover",
       "types": [
         {
-          "id": "combined.075",
+          "id": "pool.0075",
+          "name": "lake",
+          "prompts": [
+            "lake"
+          ]
+        },
+        {
+          "id": "pool.0076",
           "name": "pond",
           "prompts": [
             "pond"
           ]
         },
         {
-          "id": "combined.076",
-          "name": "river",
+          "id": "pool.0082",
+          "name": "water",
           "prompts": [
-            "river"
+            "water"
           ]
         }
       ],
@@ -425,5 +481,7 @@
       "types": [],
       "comparison_group": "context"
     }
-  ]
+  ],
+  "name": "R3 physical-cover dictionary",
+  "source": "fast_multiscale_20261204, frozen R3; original class scheme retained"
 }
