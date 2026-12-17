@@ -74,8 +74,15 @@ class Config:
         if self.device!='cuda':raise ValueError('GPU inference required; CUDA API includes ROCm')
         if self.dtype not in ('float32','bfloat16'):raise ValueError('Unsupported dtype')
         if self.autocast_dtype not in (None,'float16','bfloat16'):raise ValueError('Unsupported autocast dtype')
-        if self.object_region_px<2 or self.object_block<self.object_region_px or not math.isfinite(self.object_compactness) or self.object_compactness<=0 or not 0<self.object_purity<=1:raise ValueError('Invalid superpixel parameters')
+        self.validate_objects()
         if self.wall_seconds<=self.evaluation_reserve_seconds:raise ValueError('No inference allowance after evaluation reserve')
         if len(self.bands)!=3 or min(self.bands)<1:raise ValueError('Exactly three RGB bands required')
+        return self
+
+    def validate_objects(self):
+        """Validate CPU object generation independently of inference settings."""
+        if self.object_region_px<2 or (self.object_block!=0 and self.object_block<self.object_region_px) or not math.isfinite(self.object_compactness) or self.object_compactness<=0 or not 0<self.object_purity<=1:raise ValueError('Invalid superpixel parameters')
+        if len(self.bands)!=3 or min(self.bands)<1:raise ValueError('Exactly three RGB bands required')
+        if self.wall_seconds<=0:raise ValueError('Positive wall time required')
         return self
     def asdict(self):return dataclasses.asdict(self)

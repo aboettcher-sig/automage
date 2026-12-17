@@ -4,9 +4,11 @@ from contextlib import ExitStack
 import json
 import math
 import sqlite3
+import time
 
 import numpy as np
 import rasterio
+import shapely
 from rasterio.windows import Window
 from rasterio.features import shapes
 from shapely.geometry import box,shape
@@ -30,11 +32,11 @@ def rgb_window(src,window,cfg,stretch,out_shape=None):
     return rgb,valid
 
 
-def export(source,out,work,cfg,types,features,project,budget):
+def export(source,out,work,cfg,types,features,project,budget,*,class_raster=None,plot_id=None):
     from .pipeline import profile
     from .raster import rendering
     classes={t['class_id']:t['class_name'] for t in types};classes[0]='unclassified'
-    rows=[];next_id=1;max_class=max(classes);plots={}
+    rows=[];next_id=1;max_class=max(classes);plots={};timings=defaultdict(float)
     with rasterio.open(source) as src,ExitStack() as stack, \
          rasterio.open(work/'valid.tif') as vf,rasterio.open(work/'executed.tif') as ex, \
          rasterio.open(out/'objects.tif','w',**profile(src,dtype='uint32',nodata=0)) as dst:
@@ -42,24 +44,39 @@ def export(source,out,work,cfg,types,features,project,budget):
         # Review plots are 25 metres in the same metric CRS used for areas.
         # Source coordinates may be degrees or feet (e.g. EPSG:6430).
         left,_,_,top=project(box(*src.bounds)).bounds
-        feature_rasters=[stack.enter_context(rasterio.open(p)) for p in sorted((out/'features').glob('*.tif'))]
+        feature_rasters=[] if class_raster else [stack.enter_context(rasterio.open(p)) for p in sorted((out/'features').glob('*.tif'))]
+        cover=stack.enter_context(rasterio.open(class_raster)) if class_raster else None
+        if cover:
+            offset=~cover.transform*src.transform
+            if cover.crs!=src.crs or not np.allclose([offset.a,offset.b,offset.d,offset.e],[1,0,0,1],atol=1e-9,rtol=0) or not np.allclose([offset.c,offset.f],np.rint([offset.c,offset.f]),atol=1e-5,rtol=0):
+                raise ValueError('Class raster must align with the source pixel grid')
+            if offset.c < -1e-5 or offset.f < -1e-5 or offset.c+src.width > cover.width+1e-5 or offset.f+src.height > cover.height+1e-5:
+                raise ValueError('Class raster does not cover the source image')
         dst.set_band_description(1,'object_id')
         dst.update_tags(object_layer='classification.gpkg:objects',algorithm='SLIC',
                         zero='source invalid or unprocessed; no object',
                         region_px=cfg.object_region_px,compactness=cfg.object_compactness,
                         block_px=cfg.object_block)
-        for y in range(0,src.height,cfg.object_block):
-            for x in range(0,src.width,cfg.object_block):
+        block=cfg.object_block or max(src.width,src.height)
+        for y in range(0,src.height,block):
+            for x in range(0,src.width,block):
                 budget()
-                window=Window(x,y,min(cfg.object_block,src.width-x),min(cfg.object_block,src.height-y))
+                start=time.perf_counter()
+                window=Window(x,y,min(block,src.width-x),min(block,src.height-y))
                 rgb,render_valid=rgb_window(src,window,cfg,stretch)
                 valid=render_valid&(vf.read(1,window=window)>0)&(ex.read(1,window=window)>0)
+                timings['image_read_seconds']+=time.perf_counter()-start
                 if not valid.any():
                     dst.write(np.zeros(valid.shape,'uint32'),1,window=window);continue
+                start=time.perf_counter()
+                # A full mask needlessly invokes expensive masked k-means seed
+                # placement. Use normal SLIC grid seeds on fully valid blocks.
                 labels=slic(rgb,n_segments=max(1,round(valid.sum()/cfg.object_region_px**2)),
-                    compactness=cfg.object_compactness,mask=valid,start_label=1,
+                    compactness=cfg.object_compactness,mask=None if valid.all() else valid,start_label=1,
                     enforce_connectivity=True,convert2lab=True,channel_axis=-1).astype('int32')
                 labels[~valid]=0
+                timings['slic_seconds']+=time.perf_counter()-start
+                start=time.perf_counter()
                 ids=np.unique(labels[valid])
                 if ids.min()<=0:raise RuntimeError('SLIC failed to assign valid pixels to objects')
                 if next_id+len(ids)>np.iinfo('uint32').max:raise RuntimeError('Object ID capacity exhausted')
@@ -69,20 +86,29 @@ def export(source,out,work,cfg,types,features,project,budget):
                 dst.write(global_labels,1,window=window)
                 proposed=np.zeros(valid.shape,'uint16');best=np.zeros(valid.shape,'float64')
                 winning_id=np.zeros(valid.shape,'float64')
-                for raster in feature_rasters:
-                    score,fid=raster.read(window=window)
-                    take=(fid>0)&((score>best)|((score==best)&((winning_id==0)|(fid<winning_id))))
-                    best[take]=score[take];winning_id[take]=fid[take]
-                    proposed[take]=int(raster.tags()['class_id'])
+                if cover:
+                    cw=Window(x+round(offset.c),y+round(offset.f),window.width,window.height)
+                    proposed=cover.read(1,window=cw)
+                    if not set(np.unique(proposed[valid])) <= set(classes):
+                        raise ValueError('Class raster contains values absent from the dictionary')
+                else:
+                    for raster in feature_rasters:
+                        score,fid=raster.read(window=window)
+                        take=(fid>0)&((score>best)|((score==best)&((winning_id==0)|(fid<winning_id))))
+                        best[take]=score[take];winning_id[take]=fid[take]
+                        proposed[take]=int(raster.tags()['class_id'])
                 histogram=np.bincount(labels[valid].astype('int64')*(max_class+1)+proposed[valid],
                     minlength=len(mapping)*(max_class+1)).reshape(len(mapping),max_class+1)
+                timings['label_assignment_seconds']+=time.perf_counter()-start
+                start=time.perf_counter()
                 pieces=defaultdict(list)
                 # Polygonize local int32 labels; exported IDs remain uint32.
                 for geo,value in shapes(labels,mask=valid,transform=src.window_transform(window)):
                     pieces[int(value)].append(shape(geo))
                 for local_id in ids:
                     counts=histogram[local_id];pixels=int(counts.sum());cid=int(counts.argmax())
-                    geometry=unary_union(pieces[int(local_id)])
+                    parts=pieces[int(local_id)]
+                    geometry=parts[0] if len(parts)==1 else unary_union(parts)
                     purity=float(counts[cid]/pixels)
                     rows.append({'object_id':int(mapping[local_id]),'class_proposed':classes[cid],
                         'class_final':classes[cid],'purity':purity,
@@ -90,30 +116,56 @@ def export(source,out,work,cfg,types,features,project,budget):
                         'reviewed':0,'notes':'','pixel_count':pixels,
                         'area_m2':project(geometry).area,'feature_count':0,
                         'top_feature_id':0,'geometry':geometry})
+                timings['polygonization_seconds']+=time.perf_counter()-start
     # Intersections preserve every feature assignment; they do not force exclusivity.
-    tree=STRtree([f['geometry'] for f in features]);links=[]
-    for i,obj in enumerate(rows):
-        if i%100==0:budget()
-        point=project(obj['geometry'].representative_point())
-        cell=(math.floor((top-point.y)/25),math.floor((point.x-left)/25))
-        obj['plot_id']=plots.setdefault(cell,len(plots)+1)
-        obj['class_auto']=obj['class_proposed']
-        support=[]
-        for index in sorted(tree.query(obj['geometry'])):
-            feature=features[int(index)]
-            intersection=obj['geometry'].intersection(feature['geometry'])
-            if intersection.is_empty or intersection.area<=0:continue
-            area=min(obj['area_m2'],feature['area_m2'],project(intersection).area)
+    start=time.perf_counter()
+    feature_geometries=np.asarray([f['geometry'] for f in features],dtype=object)
+    object_geometries=np.asarray([r['geometry'] for r in rows],dtype=object)
+    feature_areas=np.asarray([f['area_m2'] for f in features])
+    object_areas=np.asarray([r['area_m2'] for r in rows])
+    shapely.prepare(feature_geometries)
+    tree=STRtree(feature_geometries);links=[]
+    # Batch GEOS operations and coordinate transformations, retaining exact
+    # positive-area intersections, source feature IDs and deterministic order.
+    for begin in range(0,len(rows),256):
+        budget();end=min(begin+256,len(rows))
+        local=object_geometries[begin:end]
+        pairs=tree.query(local,predicate='intersects')
+        pairs=pairs[:,np.lexsort((pairs[1],pairs[0]))]
+        oi,fi=pairs[0]+begin,pairs[1]
+        minimum=np.minimum(object_areas[oi],feature_areas[fi])
+        areas=minimum.copy()
+        contained=shapely.covers(feature_geometries[fi],object_geometries[oi])
+        remaining=np.flatnonzero(~contained)
+        contained[remaining]=shapely.covers(object_geometries[oi[remaining]],feature_geometries[fi[remaining]])
+        remaining=np.flatnonzero(~contained)
+        if len(remaining):
+            intersections=shapely.intersection(object_geometries[oi[remaining]],feature_geometries[fi[remaining]])
+            areas[remaining]=np.minimum(minimum[remaining],shapely.area(project(intersections)))
+        support=[[] for _ in local]
+        for index,feature_index,area in zip(oi,fi,areas):
             if area<=1e-9:continue
+            obj=rows[int(index)];feature=features[int(feature_index)];area=float(area)
             links.append((obj['object_id'],feature['feature_id'],area,
                           area/obj['area_m2'],area/feature['area_m2']))
-            support.append(feature)
-        obj['feature_count']=len(support)
-        if support:
-            strongest=max(support,key=lambda f:(f['score'],-f['feature_id']))
-            obj['top_feature_id']=strongest['feature_id']
-            if len({f['class_id'] for f in support})>1 or strongest['class_name']!=obj['class_proposed']:
-                obj['needs_review']=1
+            support[int(index)-begin].append(feature)
+        points=project(shapely.point_on_surface(local)) if plot_id is None else None
+        for offset,obj in enumerate(rows[begin:end]):
+            if plot_id is None:
+                point=points[offset]
+                cell=(math.floor((top-point.y)/25),math.floor((point.x-left)/25))
+                obj['plot_id']=plots.setdefault(cell,len(plots)+1)
+            else:
+                obj['plot_id']=int(plot_id)
+            obj['class_auto']=obj['class_proposed']
+            matches=support[offset];obj['feature_count']=len(matches)
+            if matches:
+                strongest=max(matches,key=lambda f:(f['score'],-f['feature_id']))
+                obj['top_feature_id']=strongest['feature_id']
+                if len({f['class_id'] for f in matches})>1 or strongest['class_name']!=obj['class_proposed']:
+                    obj['needs_review']=1
+    timings['feature_links_seconds']=time.perf_counter()-start
+    start=time.perf_counter()
     fields={'object_id':'int64','plot_id':'int64','class_proposed':object,
             'class_auto':object,'class_final':object,
             'purity':'float64','needs_review':'int32','reviewed':'int32','notes':object,
@@ -138,11 +190,14 @@ def export(source,out,work,cfg,types,features,project,budget):
         key=list(dict.fromkeys(classes[cid] for cid in sorted(classes) if cid))+['unclassified']
         db.execute('INSERT INTO polygon_qc_keys VALUES (?,?)',('objects',json.dumps(list(dict.fromkeys(key)))))
         if db.execute('PRAGMA foreign_key_check').fetchall():raise RuntimeError('Broken object-feature references')
+    timings['vector_write_seconds']=time.perf_counter()-start
     return rows,{'count':len(rows),'links':len(links),'flagged_for_review':sum(r['needs_review'] for r in rows),
-                 'plots':len(plots),'plot_size_m':25,
+                 'plots':len({r['plot_id'] for r in rows}),'plot_size_m':25 if plot_id is None else None,
                  'unclassified':sum(r['class_proposed']=='unclassified' for r in rows),
                  'pixel_count':sum(r['pixel_count'] for r in rows),
                  'algorithm':'SLIC, non-overlapping blocks',
+                 'seeding':'Regular grid on fully valid blocks; masked SLIC on partial blocks',
                  'region_px':cfg.object_region_px,'compactness':cfg.object_compactness,
                  'block_px':cfg.object_block,'purity_review_threshold':cfg.object_purity,
-                 'proposal_rule':'Dominant published-feature class across object pixels (peak score wins; tied scores use lowest feature_id); includes unclassified pixels. Final class initially copies proposal; reviewed=0.'}
+                 'timings':dict(timings),
+                 'proposal_rule':('Dominant saved cover class across object pixels; 0 is unclassified. Final class initially copies proposal; reviewed=0.' if cover else 'Dominant published-feature class across object pixels (peak score wins; tied scores use lowest feature_id); includes unclassified pixels. Final class initially copies proposal; reviewed=0.')}

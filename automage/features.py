@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 from rasterio.features import shapes
 from affine import Affine
 from pyproj import Transformer
-from shapely.ops import transform as transform_geometry
+from shapely import transform as transform_coordinates
 from shapely.strtree import STRtree
 import rasterio
 from rasterio.features import rasterize
@@ -20,7 +20,7 @@ def metric_projection(src):
         *(src.transform*(src.width/2,src.height/2)))
     epsg=(32600 if lat>=0 else 32700)+min(60,int((lon+180)//6)+1)
     tr=Transformer.from_crs(src.crs,epsg,always_xy=True)
-    return lambda geometry:transform_geometry(tr.transform,geometry),f'EPSG:{epsg}'
+    return lambda geometry:transform_coordinates(geometry,tr.transform,interleaved=False),f'EPSG:{epsg}'
 
 
 def write_layer(path,layer,records,fields,crs,*,spatial_index=None):

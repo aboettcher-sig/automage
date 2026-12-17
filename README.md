@@ -39,6 +39,16 @@ automage classify --input image.tif --out results --objects
 
 Omit `--objects` to generate features only. Add `--dictionary classes.json` to use a custom dictionary.
 
+Generate the standard SLIC objects from saved classification without rerunning SAM3:
+
+```bash
+automage objects --input image.tif --classification saved_tile --out objects_tile
+```
+
+This also accepts `classify-fast` tile products with `--dictionary classes.json`.
+The output uses the same standard GeoPackage/QC structure. See
+[standalone objects](docs/objects.md) for parcel boundaries, controls and local staging.
+
 ### Faster coarse-to-fine classification
 
 `classify-fast` uses the reviewed R3 workflow: resolution-specific prompts,
