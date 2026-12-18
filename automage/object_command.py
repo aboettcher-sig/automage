@@ -26,7 +26,9 @@ from . import features
 def add_arguments(parser):
     parser.add_argument('--input', required=True, help='Source RGB/RGBNIR GeoTIFF; uses the RGB bands')
     parser.add_argument('--out', required=True, help='New output directory in the standard --objects format')
-    parser.add_argument('--classification', help='Completed classify or classify-fast tile product directory')
+    inputs=parser.add_mutually_exclusive_group()
+    inputs.add_argument('--classification', help='Completed classify or classify-fast tile product directory')
+    inputs.add_argument('--classification-manifest', help='JSON list of saved fast tile IDs/product directories covering the requested area')
     parser.add_argument('--dictionary', help='Class dictionary; required for classify-fast, read from summary for standard results')
     size = parser.add_mutually_exclusive_group()
     size.add_argument('--object-region-px', type=int, help='Target SLIC width in source pixels (default 28)')
@@ -49,7 +51,7 @@ def run_cli(args):
                               dictionary=args.dictionary, config=cfg,
                               region_m=args.object_region_m, boundary=args.boundary,
                               boundary_layer=args.boundary_layer, plot_id=args.plot_id,
-                              local_work=args.local_work)
+                              local_work=args.local_work,classification_manifest=args.classification_manifest)
     print(json.dumps(result, indent=2))
     return result
 
@@ -156,8 +158,12 @@ def _input(classification, dictionary, src, project):
 
 def generate_objects(source, out, *, classification=None, dictionary=None, config=None,
                      region_m=None, boundary=None, boundary_layer=None, plot_id=None,
-                     local_work=None):
+                     local_work=None,classification_manifest=None):
     """Write the standard features/objects package using saved predictions only."""
+    if classification_manifest and classification:
+        raise ValueError('Choose classification or classification_manifest')
+    if local_work and classification_manifest:
+        raise ValueError('For a classification manifest, stage the parcel inputs locally before calling objects')
     if local_work:
         return _staged(source, out, classification, dictionary, config, region_m,
                        boundary, boundary_layer, plot_id, local_work)
@@ -189,7 +195,6 @@ def generate_objects(source, out, *, classification=None, dictionary=None, confi
             cfg.object_region_px = max(2, round(region_m / (sum(gsd) / 2)))
         cfg.validate_objects()
         project, area_crs = features.metric_projection(src)
-        kind, definition, types, feature_rows, mask, cover, saved = _input(classification, dictionary, src, project)
         boundary_geometry = None
         if boundary:
             boundary_rows, crs = _records(boundary, boundary_layer)
@@ -203,16 +208,25 @@ def generate_objects(source, out, *, classification=None, dictionary=None, confi
                                  [(0,0),(src.width,0),(src.width,src.height),(0,src.height)]])
             if not footprint.covers(boundary_geometry):
                 raise ValueError('Source imagery must fully cover the requested boundary')
+        if classification_manifest:
+            from .object_inputs import prepare
+            work.mkdir(parents=True)
+            footprint=boundary_geometry if boundary_geometry is not None else box(*src.bounds)
+            kind,definition,types,feature_rows,mask,cover,saved=prepare(
+                classification_manifest,dictionary,src,project,footprint,work,cfg.bands)
+        else:
+            kind, definition, types, feature_rows, mask, cover, saved = _input(classification, dictionary, src, project)
         info = dict(width=src.width, height=src.height, crs=src.crs.to_wkt(),
                     transform=list(src.transform), native_ground_gsd_m=gsd)
     out.mkdir(parents=True)
-    work.mkdir()
-    timings = {}
+    work.mkdir(exist_ok=True)
+    timings = {'prepare_saved_inputs_seconds':saved['seconds']} if classification_manifest else {}
     summary = dict(schema='features_objects_v1', state='started', source=str(source),
                    working_directory=None, configuration=cfg.asdict(), input=info,
                    area_crs=area_crs, dictionary=definition,
                    inference={'performed': False}, classification_input=str(Path(classification).resolve()) if classification else None,
                    classification_input_kind=kind,
+                   classification_manifest=str(Path(classification_manifest).resolve()) if classification_manifest else None,
                    operation='objects', requested_region_m=region_m,
                    boundary=str(Path(boundary).resolve()) if boundary else None,
                    boundary_layer=boundary_layer, plot_id=plot_id)
@@ -274,10 +288,14 @@ def generate_objects(source, out, *, classification=None, dictionary=None, confi
                                  'feature_rasters':'Band 1 peak score; band 2 feature_id, both float64.'},
                        provenance={'source_sha256':sha(source),
                                    'classification_geopackage_sha256':sha(Path(classification)/'classification.gpkg') if classification else None,
-                                   'code_sha256':{name:sha(Path(__file__).with_name(name)) for name in ('object_command.py','objects.py','features.py','config.py','deliverables.py','raster.py')},
+                                   'code_sha256':{name:sha(Path(__file__).with_name(name)) for name in ('object_command.py','object_inputs.py','objects.py','features.py','config.py','deliverables.py','raster.py')},
                                    'originals_preserved':True})
-        if kind == 'fast':
+        if kind in ('fast','fast_manifest'):
             summary['feature_metadata'] = 'Fast exports lack per-feature prompt/concept strings; their standard fields are empty JSON lists.'
+        if classification_manifest:
+            summary['saved_input_preparation']=saved
+            for name,target in [('prepared_classes.tif','classes.tif'),('source_features.csv','source_features.csv')]:
+                (work/name).replace(out/target)
         shutil.rmtree(work)
     except Exception as exc:
         summary.update(state='inconclusive_execution', error=f'{type(exc).__name__}: {exc}', working_directory=str(work))

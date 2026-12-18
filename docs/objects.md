@@ -94,3 +94,38 @@ Failed staging is retained at the printed path. No GPU worker is started.
 Object controls expose existing SLIC choices; they are not a claim that SLIC
 regions correspond one-to-one with real-world objects. Compare boundaries in
 the imagery when choosing target width and compactness.
+
+## Parcels spanning saved fast tiles
+
+Use `--classification-manifest` instead of `--classification` when a review
+footprint crosses tile boundaries. The JSON is a list of saved tile products:
+
+```json
+[
+  {"id": "tile_a", "product": "/local/cache/tile_a"},
+  {"id": "tile_b", "product": "/local/cache/tile_b"}
+]
+```
+
+```bash
+automage objects --input parcel_imagery.tif \
+  --classification-manifest inputs.json --dictionary dictionary.json \
+  --boundary parcel.gpkg --boundary-layer parcels --plot-id 29142 \
+  --out parcel_outputs
+```
+
+Stage these inputs locally before calling the command; `--local-work` currently
+accepts single-classification inputs only. Each source must have its original
+`complete.json`, `classes.tif`, and `classification.gpkg` with `observed_features`.
+The class raster is mosaicked on the imagery grid by nearest neighbour; the first
+valid source in manifest order wins overlaps. Class 0 remains valid unclassified
+cover. Any requested valid imagery pixel missing from every saved tile raises an
+error, rather than publishing partial parcel coverage.
+
+Saved feature geometries are intersected directly with the requested footprint.
+They are not dissolved, reconstructed from ID rasters, or repaired. Feature IDs
+use `(source_position << 32) + original_id` to avoid collisions between tiles;
+`source_features.csv` records the original IDs. Standard SLIC generation and
+exports then run unchanged. This mode also saves the prepared `classes.tif` and
+input provenance in `summary.json`. Use positive `--object-block` values to bound
+memory for large parcels. No model inference is performed.
