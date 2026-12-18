@@ -15,6 +15,7 @@ from shapely.geometry import box,shape
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from skimage.segmentation import slic
+from scipy.ndimage import label as connected_components
 
 from .features import write_layer
 
@@ -71,9 +72,17 @@ def export(source,out,work,cfg,types,features,project,budget,*,class_raster=None
                 start=time.perf_counter()
                 # A full mask needlessly invokes expensive masked k-means seed
                 # placement. Use normal SLIC grid seeds on fully valid blocks.
-                labels=slic(rgb,n_segments=max(1,round(valid.sum()/cfg.object_region_px**2)),
-                    compactness=cfg.object_compactness,mask=None if valid.all() else valid,start_label=1,
-                    enforce_connectivity=True,convert2lab=True,channel_axis=-1).astype('int32')
+                segments=max(1,round(valid.sum()/cfg.object_region_px**2))
+                if segments==1:
+                    # Masked SLIC computes a zero seed-spacing for one centroid
+                    # and can leave the entire requested region unassigned.
+                    # One segment is the valid component itself; disconnected
+                    # components remain separate objects for connectivity.
+                    labels,_=connected_components(valid)
+                else:
+                    labels=slic(rgb,n_segments=segments,
+                        compactness=cfg.object_compactness,mask=None if valid.all() else valid,start_label=1,
+                        enforce_connectivity=True,convert2lab=True,channel_axis=-1).astype('int32')
                 labels[~valid]=0
                 timings['slic_seconds']+=time.perf_counter()-start
                 start=time.perf_counter()

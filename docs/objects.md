@@ -129,3 +129,8 @@ use `(source_position << 32) + original_id` to avoid collisions between tiles;
 exports then run unchanged. This mode also saves the prepared `classes.tif` and
 input provenance in `summary.json`. Use positive `--object-block` values to bound
 memory for large parcels. No model inference is performed.
+
+Single-segment masked blocks retain each connected valid component as an object.
+This handles tiny parcel-edge slivers where the underlying masked-SLIC centroid
+spacing is zero and would otherwise leave valid pixels without object IDs.
+Blocks requesting multiple segments retain the existing SLIC behavior.
