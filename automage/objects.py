@@ -84,6 +84,20 @@ def export(source,out,work,cfg,types,features,project,budget,*,class_raster=None
                         compactness=cfg.object_compactness,mask=None if valid.all() else valid,start_label=1,
                         enforce_connectivity=True,convert2lab=True,channel_axis=-1).astype('int32')
                 labels[~valid]=0
+                missing=valid&(labels<=0)
+                if missing.any():
+                    # Masked SLIC can omit tiny disconnected valid islands,
+                    # including part of an island. When that entire component
+                    # fits one target segment, retain it as its own object.
+                    # Leave all other SLIC labels unchanged; larger unresolved
+                    # components still fail the coverage check below.
+                    components,_=connected_components(valid)
+                    sizes=np.bincount(components.ravel())
+                    last=int(labels.max())
+                    for component in np.unique(components[missing]):
+                        if max(1,round(sizes[component]/cfg.object_region_px**2))==1:
+                            last+=1
+                            labels[components==component]=last
                 timings['slic_seconds']+=time.perf_counter()-start
                 start=time.perf_counter()
                 ids=np.unique(labels[valid])

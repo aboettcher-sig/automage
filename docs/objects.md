@@ -133,4 +133,8 @@ memory for large parcels. No model inference is performed.
 Single-segment masked blocks retain each connected valid component as an object.
 This handles tiny parcel-edge slivers where the underlying masked-SLIC centroid
 spacing is zero and would otherwise leave valid pixels without object IDs.
-Blocks requesting multiple segments retain the existing SLIC behavior.
+In blocks requesting multiple segments, masked SLIC can also omit tiny
+disconnected components, sometimes leaving only part of one assigned. If the
+whole affected component fits one configured target segment, it is retained as
+one object. All other SLIC regions stay unchanged. Larger incomplete components
+still fail the coverage check rather than receiving an arbitrary replacement.
